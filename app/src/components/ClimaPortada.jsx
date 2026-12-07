@@ -98,7 +98,6 @@ export default function ClimaPortada() {
           </ul>
         </>
       )}
-      <a className="clima-inicio__enlace" href="../pages/clima.html">Ver más</a>
     </article>
   );
 }

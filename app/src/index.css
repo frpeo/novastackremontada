@@ -403,8 +403,7 @@ input {
   text-decoration: underline;
 }
 
-.tarjeta-inicio__accion,
-.clima-inicio__enlace {
+.tarjeta-inicio__accion {
   display: block;
   margin-top: 12px;
   padding: 13px;
@@ -417,8 +416,7 @@ input {
   text-decoration: none;
 }
 
-.tarjeta-inicio__accion:hover,
-.clima-inicio__enlace:hover {
+.tarjeta-inicio__accion:hover {
   background: var(--verde);
 }
 

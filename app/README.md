@@ -23,6 +23,8 @@ El sitio se publica en GitHub Pages mediante el workflow de GitHub Actions al ac
 La versión publicada usa los datos iniciales de `db.json`; las reseñas nuevas o eliminadas se
 guardan en el almacenamiento local del navegador y no se comparten entre visitantes. Para
 mantener una API compartida, configura `VITE_API_URL` con la URL pública de una API compatible.
+Las fichas de Cerro Ñielol, Museo Regional y Pabellón Araucanía consultan el clima actual de
+Open-Meteo; necesitan conexión a internet y muestran su detalle al activar el botón accesible.
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 

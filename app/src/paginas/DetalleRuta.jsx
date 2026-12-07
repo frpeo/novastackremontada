@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
+import ClimaRuta from "../components/ClimaRuta.jsx";
 import Resenas from "../components/Resenas.jsx";
 import { obtenerRuta } from "../api.js";
 
@@ -44,6 +45,14 @@ export default function DetalleRuta() {
         {ruta.accesible && <span className="sello">Accesible</span>}
         {ruta.descripcion && <p>{ruta.descripcion}</p>}
       </article>
+      {Number.isFinite(ruta.latitud) && Number.isFinite(ruta.longitud) && (
+        <ClimaRuta
+          key={ruta.id}
+          latitud={ruta.latitud}
+          longitud={ruta.longitud}
+          rutaId={ruta.id}
+        />
+      )}
       <Resenas rutaId={ruta.id} />
       <Link to="/rutas" className="boton">Volver al listado</Link>
     </section>

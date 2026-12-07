@@ -292,6 +292,43 @@ input {
   color: var(--verde-oscuro);
 }
 
+.clima-ruta {
+  max-width: 640px;
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid #d2e3d5;
+  border-radius: 12px;
+  background: var(--verde-claro);
+}
+
+.clima-ruta h3 {
+  margin: 0 0 12px;
+  color: var(--verde-oscuro);
+}
+
+.clima-ruta p {
+  margin: 10px 0;
+}
+
+.clima-ruta .clima-estado {
+  font-weight: 700;
+}
+
+.clima-toggle {
+  margin: 4px 0 12px;
+  padding: 10px 14px;
+  color: var(--blanco);
+  background: var(--turquesa);
+  border: 0;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clima-aviso {
+  font-weight: 700;
+}
+
 .resenas {
   max-width: 640px;
   margin-top: 24px;

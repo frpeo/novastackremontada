@@ -3,6 +3,8 @@
     {
       "id": 1,
       "nombre": "Cerro Ñielol",
+      "latitud": -38.71708,
+      "longitud": -72.58328,
       "imagen": "img/cerro-nielol.png",
       "alt": "Cerro Ñielol en Temuco",
       "distanciaKm": 4,
@@ -13,6 +15,8 @@
     {
       "id": 2,
       "nombre": "Museo Regional de la Araucanía",
+      "latitud": -38.7373,
+      "longitud": -72.60301,
       "imagen": "img/museo-regional-araucania.png",
       "alt": "Museo Regional de La Araucanía",
       "distanciaKm": 5,
@@ -23,6 +27,8 @@
     {
       "id": 3,
       "nombre": "Pabellón Araucanía",
+      "latitud": -38.72988,
+      "longitud": -72.58765,
       "imagen": "img/pabellon-araucania.jpg",
       "alt": "Pabellón Araucanía en Temuco",
       "distanciaKm": 3,

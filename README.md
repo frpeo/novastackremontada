@@ -64,23 +64,3 @@ Enlace al tablero: todavianolohagoxd
 ## Enlace de despliegue:
 
 https://frpeo.github.io/novastackremontada/
-
-## Aplicación React
-
-https://frpeo.github.io/novastackremontada/aplicacion/
-
-La aplicación se publica junto al sitio estático en GitHub Pages. En desarrollo usa `json-server`
-en `http://localhost:3001`; Pages no ejecuta ese servidor, así que las vistas de rutas,
-emprendimientos y reseñas muestran su error controlado en producción. La URL `api-propia.invalid`
-es intencional y esas peticiones fallidas se esperan. iNaturalist sí entrega datos en vivo.
-
-### API pública externa
-
-| Dato | Valor |
-|---|---|
-| Nombre | iNaturalist |
-| URL base | https://api.inaturalist.org/v1 |
-| Endpoint | `/observations?lat=-38.725&lng=-72.588&radius=2&quality_grade=research&photos=true&per_page=6&locale=es` |
-| Autenticación | No requiere |
-| Vista | Inicio, sección «Naturaleza cerca de Temuco» |
-| Utilidad | Ver especies y fotografías observadas cerca de Temuco para conocer la biodiversidad local |

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import BannerPrincipal from "../components/BannerPrincipal.jsx";
-import EspeciesCercanas from "../components/EspeciesCercanas.jsx";
 import ListaRutas from "../components/ListaRutas.jsx";
 import { obtenerRutas } from "../api.js";
 
@@ -34,7 +33,6 @@ export default function Inicio() {
       {!cargando && !error && (
         <ListaRutas rutas={rutas.slice(0, 3)} titulo="Rutas destacadas" />
       )}
-      <EspeciesCercanas />
       <p className="inicio-enlace">
         <Link to="/rutas" className="boton">Ver todas las rutas</Link>
       </p>

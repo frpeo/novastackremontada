@@ -69,9 +69,10 @@ https://frpeo.github.io/novastackremontada/
 
 https://frpeo.github.io/novastackremontada/aplicacion/
 
-La aplicación se publica junto al sitio estático en GitHub Pages. Sus rutas, emprendimientos y
-reseñas requieren la API propia en local; la sección de biodiversidad obtiene observaciones en
-vivo de iNaturalist.
+La aplicación se publica junto al sitio estático en GitHub Pages. Sus rutas y emprendimientos
+usan los datos iniciales incluidos; las reseñas se guardan en el navegador de cada visitante y
+no se comparten. La sección de biodiversidad obtiene observaciones en vivo de iNaturalist. Para
+compartir reseñas entre visitantes hace falta desplegar una API con persistencia.
 
 ### API pública externa
 

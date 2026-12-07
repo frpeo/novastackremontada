@@ -1,0 +1,22 @@
+export default function PiePagina() {
+  return (
+    <footer className="footer-principal">
+      <section>
+        <h2>Explora Araucanía</h2>
+        <p>Descubre bosques, volcanes y lagos de la región.</p>
+      </section>
+      <section>
+        <h2>Contacto</h2>
+        <address>
+          <p>
+            Correo: <a href="mailto:info@exploraaraucania.cl">info@exploraaraucania.cl</a>
+          </p>
+          <p>
+            Teléfono: <a href="tel:+56925456799">+56 9 2545 6799</a>
+          </p>
+        </address>
+      </section>
+      <p>&copy; 2026 Explora Araucanía. Todos los derechos reservados.</p>
+    </footer>
+  );
+}

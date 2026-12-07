@@ -54,12 +54,12 @@ npm run dev
 
 ## Estado del proyecto:
 
-- Sprint actual: Sprint 0 (Kickoff)
-- Última actualización: (fecha)
+- Sprint actual: Sprint 3 (Semana 13)
+- Última actualización: (07-12-2026)
 
 ## Tablero Kanban:
 
-Enlace al tablero: todavianolohagoxd
+Enlace al tablero: q
 
 ## Enlace de despliegue:
 
@@ -67,8 +67,8 @@ https://frpeo.github.io/novastackremontada/
 
 ## Aplicación React y API pública
 
-La aplicación está disponible desde el sitio estático en
-[Aplicación](https://frpeo.github.io/novastackremontada/aplicacion/#/).
+La aplicación está disponible desde el sitio en
+https://frpeo.github.io/novastackremontada/aplicacion
 En el detalle de cada ruta se consultan observaciones de biodiversidad cercanas a sus coordenadas.
 
 - **API:** iNaturalist API
@@ -209,3 +209,6 @@ frontend con `npm run dev`.
 | Requiere autenticación | No |
 | Vista en que aparece | `DetalleRuta`, componente `ClimaRuta` |
 | Para qué le sirve al usuario | Consultar temperatura, viento y condición actual del cielo para orientarse antes de recorrer la ruta. |
+
+https://imgur.com/a/yes-U7oRxZ6 tabla contrato lista de chequeos
+https://imgur.com/a/Tf8dfnA lista de firmas 

@@ -18,7 +18,7 @@ function mostrarAviso(clima) {
   else return "Buen momento para salir.";
 }
 
-export default function ClimaRuta({ latitud, longitud, rutaId }) {
+export default function ClimaRuta({ latitud, longitud, rutaId, nombreLugar }) {
   const [estado, setEstado] = useState("Cargando clima…");
   const [clima, setClima] = useState(null);
   const [mostrarDetalle, setMostrarDetalle] = useState(false);
@@ -69,7 +69,9 @@ export default function ClimaRuta({ latitud, longitud, rutaId }) {
 
   return (
     <section className="clima-ruta" aria-labelledby={`titulo-clima-${rutaId}`}>
-      <h3 id={`titulo-clima-${rutaId}`}>Clima en la ruta</h3>
+      <h3 id={`titulo-clima-${rutaId}`}>
+        Clima {nombreLugar ? `en ${nombreLugar}` : "en la ruta"}
+      </h3>
       <p className="clima-estado" role="status" aria-live="polite">{estado}</p>
       <button
         type="button"

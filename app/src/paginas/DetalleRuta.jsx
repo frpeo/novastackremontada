@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import BiodiversidadRuta from "../components/BiodiversidadRuta.jsx";
 import ClimaRuta from "../components/ClimaRuta.jsx";
+import FormularioSugerencia from "../components/FormularioSugerencia.jsx";
 import MapaRuta from "../components/MapaRuta.jsx";
 import Resenas from "../components/Resenas.jsx";
+import Sugerencias from "../components/Sugerencias.jsx";
 import { obtenerRuta } from "../api.js";
 
 export default function DetalleRuta() {
@@ -11,6 +13,7 @@ export default function DetalleRuta() {
   const [ruta, setRuta] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+  const [actualizacionSugerencias, setActualizacionSugerencias] = useState(0);
 
   useEffect(() => {
     async function cargarRuta() {
@@ -66,6 +69,7 @@ export default function DetalleRuta() {
           latitud={ruta.latitud}
           longitud={ruta.longitud}
           rutaId={ruta.id}
+          nombreLugar={ruta.nombre}
         />
       )}
       {Number.isFinite(ruta.latitud) && Number.isFinite(ruta.longitud) && (
@@ -75,6 +79,17 @@ export default function DetalleRuta() {
           longitud={ruta.longitud}
         />
       )}
+      <Sugerencias
+        rutaId={ruta.id}
+        tipo="mejora"
+        titulo="Mejoras sugeridas"
+        actualizacion={actualizacionSugerencias}
+      />
+      <FormularioSugerencia
+        tipo="mejora"
+        rutaId={ruta.id}
+        onCreada={() => setActualizacionSugerencias((actual) => actual + 1)}
+      />
       <Resenas rutaId={ruta.id} />
       <Link to="/rutas" className="boton">Volver al listado</Link>
     </section>

@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/footer.css">
     <script src="js/menu.js" defer></script>
     <script src="js/buscador.js" defer></script>
+    <script src="js/mapa-inicio.js" defer></script>
 </head>
 <body>
     <header class="navegacion-principal">
@@ -118,7 +119,16 @@
         <!-- MAPA -->
         <section class="mapa-principal" id="mapa">
             <h2>Mapa de La Araucanía</h2>
-            <p>Próximamente podrás explorar destinos turísticos, rutas y emprendimientos locales en nuestro mapa interactivo.</p>
+            <p>Busca un lugar público de Chile para verlo en el mapa. No ingreses domicilios particulares ni información personal.</p>
+            <iframe
+                id="mapa-compartido"
+                title="Mapa interactivo de EcoRuta Temuco con búsqueda de lugares"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+            >
+                <p>El mapa no está disponible en este navegador. <a href="aplicacion/mapa.html">Abrir el mapa de EcoRuta</a>.</p>
+            </iframe>
+            <p><a href="aplicacion/mapa.html">Abrir el mapa de EcoRuta</a></p>
         </section>
 
         <!-- EXPLORAR Y SERVICIOS -->

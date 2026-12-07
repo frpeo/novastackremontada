@@ -416,6 +416,15 @@ main > .mapa-principal p {
     line-height: 1.6;
 }
 
+main > .mapa-principal iframe {
+    width: 100%;
+    min-height: 410px;
+    margin-top: 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--blanco);
+}
+
 /* SECCIÓN EXPLORAR Y SERVICIOS */
 main > aside {
     grid-area: explorar;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import ListaEmprendimientos from "../components/ListaEmprendimientos.jsx";
-import { API_URL } from "../api.js";
+import { obtenerEmprendimientos } from "../api.js";
 
 export default function Emprendimientos() {
   const [emprendimientos, setEmprendimientos] = useState([]);
@@ -11,11 +11,9 @@ export default function Emprendimientos() {
   useEffect(() => {
     async function cargarEmprendimientos() {
       try {
-        const respuesta = await fetch(`${API_URL}/emprendimientos`);
-        if (!respuesta.ok) throw new Error(`La API respondió ${respuesta.status}`);
-        setEmprendimientos(await respuesta.json());
+        setEmprendimientos(await obtenerEmprendimientos());
       } catch {
-        setError("No se pudieron cargar los emprendimientos. ¿Está corriendo la API?");
+        setError("No se pudieron cargar los emprendimientos.");
       } finally {
         setCargando(false);
       }

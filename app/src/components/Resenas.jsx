@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import FormularioResena from "./FormularioResena.jsx";
-import { API_URL } from "../api.js";
+import { borrarResena as borrarResenaEnDatos, obtenerResenas } from "../api.js";
 
 export default function Resenas({ rutaId }) {
   const [resenas, setResenas] = useState([]);
@@ -10,9 +10,7 @@ export default function Resenas({ rutaId }) {
   useEffect(() => {
     async function cargarResenas() {
       try {
-        const respuesta = await fetch(`${API_URL}/resenas?rutaId=${rutaId}`);
-        if (!respuesta.ok) throw new Error(`La API respondió ${respuesta.status}`);
-        setResenas(await respuesta.json());
+        setResenas(await obtenerResenas(rutaId));
       } catch {
         setError("No se pudieron cargar las reseñas.");
       } finally {
@@ -24,11 +22,8 @@ export default function Resenas({ rutaId }) {
 
   async function borrar(idResena) {
     try {
-      const respuesta = await fetch(`${API_URL}/resenas/${idResena}`, {
-        method: "DELETE",
-      });
-      if (!respuesta.ok) throw new Error(`La API respondió ${respuesta.status}`);
-      setResenas(resenas.filter((resena) => resena.id !== idResena));
+      await borrarResenaEnDatos(idResena);
+      setResenas((actuales) => actuales.filter((resena) => resena.id !== idResena));
     } catch {
       setError("No se pudo borrar la reseña. Intenta de nuevo.");
     }

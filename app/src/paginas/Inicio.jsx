@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import BannerPrincipal from "../components/BannerPrincipal.jsx";
 import ListaRutas from "../components/ListaRutas.jsx";
-import { API_URL } from "../api.js";
+import { obtenerRutas } from "../api.js";
 
 export default function Inicio() {
   const [rutas, setRutas] = useState([]);
@@ -12,11 +12,9 @@ export default function Inicio() {
   useEffect(() => {
     async function cargarRutas() {
       try {
-        const respuesta = await fetch(`${API_URL}/rutas`);
-        if (!respuesta.ok) throw new Error(`La API respondió ${respuesta.status}`);
-        setRutas(await respuesta.json());
+        setRutas(await obtenerRutas());
       } catch {
-        setError("No se pudieron cargar las rutas. ¿Está corriendo la API?");
+        setError("No se pudieron cargar las rutas.");
       } finally {
         setCargando(false);
       }

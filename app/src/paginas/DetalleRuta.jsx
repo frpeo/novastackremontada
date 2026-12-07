@@ -41,7 +41,13 @@ export default function DetalleRuta() {
       <article className="tarjeta-ruta detalle">
         <img src={ruta.imagen} alt={ruta.alt} />
         <h2>{ruta.nombre}</h2>
-        <p>{ruta.distanciaKm} km · dificultad {ruta.dificultad}</p>
+        <p>
+          {Number.isFinite(ruta.distanciaKm)
+            ? `${ruta.distanciaKm} km`
+            : "Distancia por confirmar"}
+          {" · dificultad "}
+          {ruta.dificultad || "por confirmar"}
+        </p>
         {ruta.accesible && <span className="sello">Accesible</span>}
         {ruta.descripcion && <p>{ruta.descripcion}</p>}
       </article>

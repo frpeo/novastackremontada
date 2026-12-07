@@ -45,6 +45,9 @@ El sitio se publica en GitHub Pages mediante el workflow de GitHub Actions al ac
 La versión publicada usa los datos iniciales de `db.json`; las reseñas y sugerencias se
 guardan en el almacenamiento local del navegador y no se comparten entre visitantes. Para
 mantener una API compartida, configura `VITE_API_URL` con la URL pública de una API compatible.
+La portada de React reúne eventos, clima por ciudad, mapa, destinos, servicios y rutas destacadas,
+y conserva el acceso a rutas, emprendimientos y propuestas desde el menú de Aplicación. Los enlaces
+de clima, eventos, lugares, explorar y guías conducen a sus páginas del sitio principal.
 Inicio de React y las fichas de ruta consultan el clima de Open-Meteo; en el sitio HTML,
 `pages/lugares.html` consulta el clima de los lugares con coordenadas.
 El detalle de las rutas con coordenadas también consulta iNaturalist para mostrar hasta cinco

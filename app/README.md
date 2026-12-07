@@ -1,5 +1,22 @@
 # React + Vite
 
+## Cómo levantar la API en local
+
+En una terminal situada dentro de `app`, ejecuta:
+
+```bash
+npm install
+npm run api
+```
+
+La API se levanta en `http://localhost:3001`. Puedes comprobar los recursos en:
+
+- `http://localhost:3001/rutas`
+- `http://localhost:3001/emprendimientos`
+- `http://localhost:3001/resenas`
+
+En otra terminal dentro de `app`, ejecuta `npm run dev` para iniciar la aplicación React.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

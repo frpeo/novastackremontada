@@ -1,0 +1,85 @@
+{
+  "rutas": [
+    {
+      "id": 1,
+      "nombre": "Cerro Ñielol",
+      "imagen": "img/cerro-nielol.png",
+      "alt": "Cerro Ñielol en Temuco",
+      "distanciaKm": 4,
+      "dificultad": "baja",
+      "accesible": true,
+      "descripcion": "Monumento natural ubicado en la zona urbana, ideal para senderismo y vista panorámica."
+    },
+    {
+      "id": 2,
+      "nombre": "Museo Regional de la Araucanía",
+      "imagen": "img/museo-regional-araucania.png",
+      "alt": "Museo Regional de La Araucanía",
+      "distanciaKm": 5,
+      "dificultad": "baja",
+      "accesible": true,
+      "descripcion": "Exhibe el patrimonio cultural y la historia mapuche de la región."
+    },
+    {
+      "id": 3,
+      "nombre": "Pabellón Araucanía",
+      "imagen": "img/pabellon-araucania.jpg",
+      "alt": "Pabellón Araucanía en Temuco",
+      "distanciaKm": 3,
+      "dificultad": "baja",
+      "accesible": true,
+      "descripcion": "Centro cultural y arquitectónico imperdible a los pies del Cerro Ñielol."
+    },
+    {
+      "id": 4,
+      "nombre": "Parque Nacional",
+      "imagen": "img/parque-nacional.png",
+      "alt": "Imagen provisional de un parque nacional",
+      "distanciaKm": 0,
+      "dificultad": "media",
+      "accesible": false,
+      "descripcion": "Área protegida con biodiversidad única y paisajes impresionantes."
+    }
+  ],
+  "emprendimientos": [
+    {
+      "id": 1,
+      "nombre": "Raíces del Ñielol",
+      "rubro": "Tejidos de lana y artesanías",
+      "comuna": "Temuco",
+      "imagen": "img/raices-del-nielol.png",
+      "alt": "Emprendimiento Raíces del Ñielol"
+    },
+    {
+      "id": 2,
+      "nombre": "Sabores del Volcán",
+      "rubro": "Mermeladas, miel y chocolates artesanales",
+      "comuna": "Pucón",
+      "imagen": "img/sabores-del-volcan.png",
+      "alt": "Emprendimiento Sabores del Volcán"
+    }
+  ],
+  "resenas": [
+    {
+      "id": 1,
+      "rutaId": 1,
+      "autor": "Ana",
+      "nota": 5,
+      "comentario": "Muy bien señalizado."
+    },
+    {
+      "id": 2,
+      "rutaId": 1,
+      "autor": "Pedro",
+      "nota": 4,
+      "comentario": "Ideal para ir con niños."
+    },
+    {
+      "id": 3,
+      "rutaId": 3,
+      "autor": "Camila",
+      "nota": 5,
+      "comentario": "El Pabellón es un lugar muy bonito."
+    }
+  ]
+}

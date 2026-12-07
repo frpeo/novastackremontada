@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { API_URL } from "../api.js";
+import { crearResena, resenasLocales } from "../api.js";
 
 export default function FormularioResena({ rutaId, onCreada }) {
   const [autor, setAutor] = useState("");
@@ -17,25 +17,19 @@ export default function FormularioResena({ rutaId, onCreada }) {
 
     setEnviando(true);
     try {
-      const respuesta = await fetch(`${API_URL}/resenas`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          rutaId,
-          autor: autor.trim(),
-          nota: Number(nota),
-          comentario: comentario.trim(),
-        }),
+      const nueva = await crearResena({
+        rutaId,
+        autor: autor.trim(),
+        nota: Number(nota),
+        comentario: comentario.trim(),
       });
-      if (respuesta.status !== 201) throw new Error(`La API respondió ${respuesta.status}`);
-      const nueva = await respuesta.json();
       onCreada(nueva);
       setAutor("");
       setNota("5");
       setComentario("");
       setMensaje("¡Gracias! Tu reseña quedó publicada.");
     } catch {
-      setMensaje("No se pudo publicar la reseña. ¿Está corriendo la API?");
+      setMensaje("No se pudo publicar la reseña.");
     } finally {
       setEnviando(false);
     }
@@ -44,6 +38,11 @@ export default function FormularioResena({ rutaId, onCreada }) {
   return (
     <form className="formulario" onSubmit={enviar} noValidate>
       <h4>Deja tu reseña</h4>
+      {resenasLocales && (
+        <p className="mensaje">
+          Las reseñas se guardan en este navegador y no se comparten con otras personas.
+        </p>
+      )}
       <label htmlFor="autor">Tu nombre</label>
       <input
         id="autor"

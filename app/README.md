@@ -17,6 +17,13 @@ La API se levanta en `http://localhost:3001`. Puedes comprobar los recursos en:
 
 En otra terminal dentro de `app`, ejecuta `npm run dev` para iniciar la aplicación React.
 
+## Publicación
+
+El sitio se publica en GitHub Pages mediante el workflow de GitHub Actions al actualizar `main`.
+La versión publicada usa los datos iniciales de `db.json`; las reseñas nuevas o eliminadas se
+guardan en el almacenamiento local del navegador y no se comparten entre visitantes. Para
+mantener una API compartida, configura `VITE_API_URL` con la URL pública de una API compatible.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

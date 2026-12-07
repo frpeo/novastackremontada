@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import Resenas from "../components/Resenas.jsx";
-import { API_URL } from "../api.js";
+import { obtenerRuta } from "../api.js";
 
 export default function DetalleRuta() {
   const { id } = useParams();
@@ -12,15 +12,9 @@ export default function DetalleRuta() {
   useEffect(() => {
     async function cargarRuta() {
       try {
-        const respuesta = await fetch(`${API_URL}/rutas/${id}`);
-        if (respuesta.status === 404) {
-          setRuta(null);
-          return;
-        }
-        if (!respuesta.ok) throw new Error(`La API respondió ${respuesta.status}`);
-        setRuta(await respuesta.json());
+        setRuta(await obtenerRuta(id));
       } catch {
-        setError("No se pudo cargar la ruta. ¿Está corriendo la API?");
+        setError("No se pudo cargar la ruta.");
       } finally {
         setCargando(false);
       }

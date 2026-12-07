@@ -22,9 +22,9 @@ En otra terminal dentro de `app`, ejecuta `npm run dev` para iniciar la aplicaci
 La aplicación se genera en `../aplicacion` con `npm run build` y se publica dentro del sitio
 estático mediante GitHub Actions al actualizar `main`. La URL es
 https://frpeo.github.io/novastackremontada/aplicacion/.
-GitHub Pages no ejecuta `json-server`: la versión publicada usa los datos iniciales de `db.json`
-y guarda las reseñas nuevas o eliminadas en el almacenamiento local de cada navegador, sin
-compartirlas entre visitantes. Para compartir reseñas hace falta desplegar una API con persistencia.
+GitHub Pages no ejecuta `json-server`. En desarrollo, la app usa `http://localhost:3001`; en
+producción, `api-propia.invalid` indica que la API propia no está publicada. Las vistas muestran
+su error localmente; esas peticiones fallidas son esperadas en Pages.
 Las fichas de Cerro Ñielol, Museo Regional y Pabellón Araucanía consultan el clima actual de
 Open-Meteo; necesitan conexión a internet y muestran su detalle al activar el botón accesible.
 

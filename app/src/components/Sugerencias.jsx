@@ -55,7 +55,7 @@ export default function Sugerencias({
       <h3 id={`titulo-sugerencias-${rutaId ?? tipo ?? "todas"}`}>{titulo}</h3>
       {mostrarFiltro && (
         <label className="filtro-sugerencias">
-          Filtrar propuestas{" "}
+          Filtrar por tipo{" "}
           <select
             value={filtro}
             onChange={(evento) => setFiltro(evento.target.value)}

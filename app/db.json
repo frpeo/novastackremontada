@@ -38,13 +38,23 @@
     },
     {
       "id": 4,
-      "nombre": "Parque Nacional",
+      "nombre": "Parque Nacional Conguillío",
       "imagen": "img/parque-nacional.png",
-      "alt": "Imagen provisional de un parque nacional",
-      "distanciaKm": 0,
-      "dificultad": "media",
-      "accesible": false,
-      "descripcion": "Área protegida con biodiversidad única y paisajes impresionantes."
+      "alt": "Imagen provisional del Parque Nacional Conguillío",
+      "distanciaKm": null,
+      "dificultad": "por confirmar",
+      "accesible": null,
+      "descripcion": "Explora sus senderos, bosques y paisajes volcánicos. El acceso específico y las condiciones de visita están pendientes de confirmar."
+    },
+    {
+      "id": 5,
+      "nombre": "Recorrido de senderismo por definir",
+      "imagen": "img/parque-nacional.png",
+      "alt": "Imagen provisional de un recorrido de senderismo por definir",
+      "distanciaKm": null,
+      "dificultad": "por confirmar",
+      "accesible": null,
+      "descripcion": "Recorrido a pie con ubicación, nombre y trazado pendientes de confirmar."
     }
   ],
   "emprendimientos": [

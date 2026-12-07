@@ -6,6 +6,7 @@ on:
     paths:
       - "app/**"
       - "index.html"
+      - "aplicacion/**"
       - "css/**"
       - "img/**"
       - "js/**"
@@ -36,14 +37,12 @@ jobs:
         working-directory: app
       - run: npm run build
         working-directory: app
-        env:
-          VITE_BASE_PATH: /novastackremontada/aplicacion/
       - name: Prepare Pages artifact
         run: |
           mkdir -p _site/aplicacion
           cp index.html _site/
           cp -R css img js pages _site/
-          cp -R app/dist/. _site/aplicacion/
+          cp -R aplicacion/. _site/aplicacion/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

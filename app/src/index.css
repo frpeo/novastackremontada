@@ -329,6 +329,40 @@ input {
   font-weight: 700;
 }
 
+.aviso-publicacion {
+  margin: 0;
+  padding: 12px 5%;
+  color: var(--verde-oscuro);
+  background: var(--dorado);
+  font-weight: 700;
+  text-align: center;
+}
+
+.biodiversidad-ruta {
+  max-width: 640px;
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid #d2e3d5;
+  border-radius: 12px;
+  background: var(--blanco);
+}
+
+.biodiversidad-ruta h3 {
+  margin: 0 0 12px;
+  color: var(--verde-oscuro);
+}
+
+.biodiversidad-ruta ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+}
+
+.biodiversidad-error {
+  color: #a3261b;
+  font-weight: 700;
+}
+
 .resenas {
   max-width: 640px;
   margin-top: 24px;

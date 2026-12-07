@@ -64,3 +64,16 @@ Enlace al tablero: todavianolohagoxd
 ## Enlace de despliegue:
 
 https://frpeo.github.io/novastackremontada/
+
+## Aplicación React y API pública
+
+La aplicación está disponible desde el sitio estático en
+[Aplicación](https://frpeo.github.io/novastackremontada/aplicacion/#/).
+En el detalle de cada ruta se consultan observaciones de biodiversidad cercanas a sus coordenadas.
+
+- **API:** iNaturalist API
+- **URL base:** `https://api.inaturalist.org/v1`
+- **Endpoint:** `GET /observations?lat={latitud}&lng={longitud}&radius=20&per_page=5&order=desc&order_by=observed_on&quality_grade=research`
+- **Autenticación:** no requiere.
+- **Vista:** detalle de una ruta con coordenadas.
+- **Utilidad:** permite conocer especies observadas recientemente cerca del destino.

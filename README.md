@@ -82,8 +82,12 @@ En el detalle de cada ruta se consultan observaciones de biodiversidad cercanas 
 
 Contrato técnico de Semana 11 elaborado el 7 de diciembre de 2026 a partir del modelo y las
 operaciones presentes en la aplicación. La fecha de la reunión, los nombres y roles de quienes
-participaron, las firmas y la evidencia en Trello deben ser confirmados por el equipo; no están
-registrados en el repositorio.
+participaron y las firmas deben ser confirmados por el equipo.
+
+### Evidencia visual
+
+- [Tabla del contrato y lista de chequeo](https://imgur.com/a/yes-U7oRxZ6)
+- [Lista de firmas](https://imgur.com/a/Tf8dfnA)
 
 ### Recursos
 
@@ -200,7 +204,7 @@ npm run api
 La API queda disponible en `http://localhost:3001`. En otra terminal, desde `app`, inicia el
 frontend con `npm run dev`.
 
-### API pública externa de Semana 11
+### APIs públicas externas de Semana 11
 
 | Dato | Valor |
 |---|---|
@@ -210,3 +214,18 @@ frontend con `npm run dev`.
 | Requiere autenticación | No |
 | Vista en que aparece | `DetalleRuta`, componente `ClimaRuta` |
 | Para qué le sirve al usuario | Consultar temperatura, viento y condición actual del cielo para orientarse antes de recorrer la ruta. |
+
+#### Mapa y vista de calle: OpenStreetMap + KartaView
+
+En las fichas de rutas con coordenadas, `MapaRuta` muestra el mapa base de OpenStreetMap y
+enlaza a KartaView, antes llamado OpenStreetView, para explorar imágenes a nivel de calle
+([referencia](https://wiki.openstreetmap.org/wiki/KartaView)). KartaView aporta la vista de calle;
+no entrega las teselas del mapa.
+
+| Dato | Valor |
+|---|---|
+| Mapa base | Leaflet con teselas de OpenStreetMap (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`) |
+| Vista de calle | KartaView (antes OpenStreetView / OpenStreetCam), [sitio oficial](https://kartaview.org/landing) |
+| API de fotos de KartaView | No consultada por la aplicación; se abre el visor externo centrado en las coordenadas de la ruta. |
+| Vista en que aparece | `DetalleRuta`, componente `MapaRuta` |
+| Para qué le sirve al usuario | Ubicar la ruta en el mapa y abrir imágenes a nivel de calle cuando estén disponibles. |

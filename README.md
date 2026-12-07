@@ -309,18 +309,17 @@ se ofrecen bajo [ODbL](https://www.openstreetmap.org/copyright).
 
 Para desarrollo, `npm run nominatim` escucha en el puerto `3002` y permite
 `http://localhost:5173`; Vite usa ese endpoint local por defecto en modo desarrollo.
-Para alojarlo en Render, el archivo `render.yaml`
-define Node.js 24 y los comandos de comprobación e inicio. Configura
-`ECORUTA_ORIGEN` con el origen exacto del sitio (para GitHub Pages:
-`https://frpeo.github.io`); Render proporciona `PORT`.
+Para alojarlo en Render, `render.yaml` define Node.js 24 y los comandos de
+comprobación e inicio. El intermediario desplegado está disponible en
+`https://ecoruta-nominatim.onrender.com`; su endpoint de búsqueda es
+`https://ecoruta-nominatim.onrender.com/buscar-ubicacion` y el endpoint de salud
+es `/salud`. Render está configurado con `ECORUTA_ORIGEN=https://frpeo.github.io`.
 
-Antes de generar la versión publicada, configura
-`VITE_NOMINATIM_PROXY_URL` con la URL HTTPS completa del endpoint, por ejemplo
-`https://<servicio>.onrender.com/buscar-ubicacion`, en el entorno de build.
-El workflow de Pages la lee desde la variable de repositorio
-`VITE_NOMINATIM_PROXY_URL` de GitHub Actions.
-La URL pública del intermediario debe sustituirse por la del servicio realmente
-desplegado; este repositorio no presupone una instancia pública. Si la variable
+El workflow de Pages lee `VITE_NOMINATIM_PROXY_URL` desde las variables del
+repositorio GitHub; actualmente está configurada con la URL del endpoint de
+búsqueda. Si se reemplaza el servicio, actualiza esa variable y `ECORUTA_ORIGEN`.
+El servicio usa el plan gratuito de Render y puede suspenderse por inactividad;
+la primera solicitud tras esa pausa puede tardar en responder. Si la variable
 no está configurada en producción, el mapa base sigue disponible y la búsqueda
 indica que el servicio no está configurado.
 

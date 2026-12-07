@@ -53,9 +53,11 @@ autenticación.
 El detalle también muestra un mapa interactivo con Leaflet y OpenStreetMap; desde allí se puede
 abrir KartaView (antes OpenStreetView) para explorar imágenes a nivel de calle de la zona.
 Inicio y la página `Proponer ruta` usan el mapa Leaflet/OpenStreetMap con búsqueda por Nominatim.
-La búsqueda necesita que `VITE_NOMINATIM_PROXY_URL` apunte al intermediario desplegado y
-configurado para permitir el origen de GitHub Pages. `render.yaml` contiene una configuración
-base del servicio Node.js; no se incluye una URL de servicio activa en el repositorio.
+La búsqueda usa el intermediario desplegado en
+`https://ecoruta-nominatim.onrender.com/buscar-ubicacion`, configurado para permitir el origen
+`https://frpeo.github.io`. La variable `VITE_NOMINATIM_PROXY_URL` está configurada en GitHub
+Actions; `render.yaml` conserva la definición del servicio Node.js. El servicio gratuito puede
+suspenderse por inactividad y tardar en responder al primer acceso posterior.
 
 `npm run build` genera `aplicacion/index.html` y `aplicacion/mapa.html` en la raíz del proyecto.
 El workflow de Pages construye esos archivos y los publica junto con la portada HTML.

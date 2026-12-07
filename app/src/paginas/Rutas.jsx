@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import ListaRutas from "../components/ListaRutas.jsx";
+import Sugerencias from "../components/Sugerencias.jsx";
 import { obtenerRutas } from "../api.js";
 
 export default function Rutas() {
@@ -44,6 +46,10 @@ export default function Rutas() {
         ))}
       </div>
       <ListaRutas rutas={visibles} titulo="Todas las rutas" />
+      <p className="inicio-enlace">
+        <Link to="/proponer-ruta" className="boton">Proponer una nueva ruta</Link>
+      </p>
+      <Sugerencias tipo="nueva_ruta" titulo="Propuestas de nuevas rutas" />
     </>
   );
 }

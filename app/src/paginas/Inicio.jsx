@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import BannerPrincipal from "../components/BannerPrincipal.jsx";
+import ClimaRuta from "../components/ClimaRuta.jsx";
 import ListaRutas from "../components/ListaRutas.jsx";
+import MapaExplorador from "../components/MapaExplorador.jsx";
+import Sugerencias from "../components/Sugerencias.jsx";
 import { obtenerRutas } from "../api.js";
 
 export default function Inicio() {
@@ -36,6 +39,14 @@ export default function Inicio() {
       <p className="inicio-enlace">
         <Link to="/rutas" className="boton">Ver todas las rutas</Link>
       </p>
+      <ClimaRuta
+        rutaId="inicio"
+        latitud={-38.71708}
+        longitud={-72.58328}
+        nombreLugar="el Cerro Ñielol"
+      />
+      <MapaExplorador />
+      <Sugerencias titulo="Sugerencias de la comunidad" mostrarFiltro />
     </>
   );
 }

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ecoruta-nominatim
+    runtime: node
+    plan: free
+    healthCheckPath: /salud
+    buildCommand: node --check app/servidor/nominatim.mjs
+    startCommand: node app/servidor/nominatim.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: 24.0.0
+      - key: ECORUTA_ORIGEN
+        sync: false

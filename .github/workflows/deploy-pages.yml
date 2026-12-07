@@ -37,6 +37,8 @@ jobs:
         working-directory: app
       - run: npm run build
         working-directory: app
+        env:
+          VITE_NOMINATIM_PROXY_URL: ${{ vars.VITE_NOMINATIM_PROXY_URL }}
       - name: Prepare Pages artifact
         run: |
           mkdir -p _site/aplicacion

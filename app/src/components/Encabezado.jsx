@@ -4,6 +4,7 @@ const enlaces = [
   { texto: "Inicio", ruta: "/" },
   { texto: "Rutas", ruta: "/rutas" },
   { texto: "Emprendimientos", ruta: "/emprendimientos" },
+  { texto: "Proponer ruta", ruta: "/proponer-ruta" },
 ];
 
 export default function Encabezado() {

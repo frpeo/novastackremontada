@@ -100,6 +100,9 @@ export default function Inicio() {
 
       <div className="sugerencias-inicio">
         <Sugerencias titulo="Sugerencias de la comunidad" mostrarFiltro />
+        <Link to="/proponer-ruta" className="sugerencias-inicio__accion">
+          Proponer una nueva ruta
+        </Link>
       </div>
     </div>
   );

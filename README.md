@@ -63,4 +63,4 @@ Enlace al tablero: todavianolohagoxd
 
 ## Enlace de despliegue:
 
-lotengo q hacer2
+https://frpeo.github.io/novastackremontada/

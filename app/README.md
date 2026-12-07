@@ -25,6 +25,11 @@ guardan en el almacenamiento local del navegador y no se comparten entre visitan
 mantener una API compartida, configura `VITE_API_URL` con la URL pública de una API compatible.
 Las fichas de Cerro Ñielol, Museo Regional y Pabellón Araucanía consultan el clima actual de
 Open-Meteo; necesitan conexión a internet y muestran su detalle al activar el botón accesible.
+El detalle de las rutas con coordenadas también consulta iNaturalist para mostrar hasta cinco
+observaciones de biodiversidad cercanas. Esta consulta es independiente del clima y no requiere
+autenticación.
+
+`npm run build` genera la aplicación estática en la carpeta `aplicacion/` de la raíz del proyecto.
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 

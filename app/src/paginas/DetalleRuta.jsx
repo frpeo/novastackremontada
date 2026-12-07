@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
+import BiodiversidadRuta from "../components/BiodiversidadRuta.jsx";
 import ClimaRuta from "../components/ClimaRuta.jsx";
 import Resenas from "../components/Resenas.jsx";
 import { obtenerRuta } from "../api.js";
@@ -57,6 +58,13 @@ export default function DetalleRuta() {
           latitud={ruta.latitud}
           longitud={ruta.longitud}
           rutaId={ruta.id}
+        />
+      )}
+      {Number.isFinite(ruta.latitud) && Number.isFinite(ruta.longitud) && (
+        <BiodiversidadRuta
+          key={`biodiversidad-${ruta.id}`}
+          latitud={ruta.latitud}
+          longitud={ruta.longitud}
         />
       )}
       <Resenas rutaId={ruta.id} />

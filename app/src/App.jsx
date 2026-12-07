@@ -11,6 +11,11 @@ function App() {
   return (
     <>
       <Encabezado />
+      {import.meta.env.PROD && !import.meta.env.VITE_API_URL && (
+        <p className="aviso-publicacion" role="note">
+          Versión publicada: las reseñas se guardan solo en este navegador y no se comparten con otros visitantes.
+        </p>
+      )}
       <main>
         <Routes>
           <Route path="/" element={<Inicio />} />

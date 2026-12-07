@@ -19,25 +19,12 @@ En otra terminal dentro de `app`, ejecuta `npm run dev` para iniciar la aplicaci
 
 ## Publicación
 
-La aplicación se genera en `../aplicacion` con `npm run build` y se publica dentro del sitio
-estático mediante GitHub Actions al actualizar `main`. La URL es
-https://frpeo.github.io/novastackremontada/aplicacion/.
-GitHub Pages no ejecuta `json-server`. En desarrollo, la app usa `http://localhost:3001`; en
-producción, `api-propia.invalid` indica que la API propia no está publicada. Las vistas muestran
-su error localmente; esas peticiones fallidas son esperadas en Pages.
+El sitio se publica en GitHub Pages mediante el workflow de GitHub Actions al actualizar `main`.
+La versión publicada usa los datos iniciales de `db.json`; las reseñas nuevas o eliminadas se
+guardan en el almacenamiento local del navegador y no se comparten entre visitantes. Para
+mantener una API compartida, configura `VITE_API_URL` con la URL pública de una API compatible.
 Las fichas de Cerro Ñielol, Museo Regional y Pabellón Araucanía consultan el clima actual de
 Open-Meteo; necesitan conexión a internet y muestran su detalle al activar el botón accesible.
-
-## API pública externa
-
-| Dato | Valor |
-|---|---|
-| Nombre | iNaturalist |
-| URL base | https://api.inaturalist.org/v1 |
-| Endpoint | `/observations?lat=-38.725&lng=-72.588&radius=2&quality_grade=research&photos=true&per_page=6&locale=es` |
-| Autenticación | No requiere |
-| Vista | Inicio, sección «Naturaleza cerca de Temuco» |
-| Utilidad | Consultar especies observadas cerca de Temuco y sus fotografías para explorar la biodiversidad local |
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 

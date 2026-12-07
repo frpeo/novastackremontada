@@ -38,7 +38,7 @@ export default function Resenas({ rutaId }) {
       <h3 id="titulo-resenas">Reseñas</h3>
       {cargando && <p role="status">Cargando reseñas…</p>}
       {error && <p className="estado error" role="alert">{error}</p>}
-      {!cargando && !error && resenas.length === 0 && (
+      {!cargando && resenas.length === 0 && (
         <p>Todavía no hay reseñas. ¡Sé la primera persona en opinar!</p>
       )}
       <ul>

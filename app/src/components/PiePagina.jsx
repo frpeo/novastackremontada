@@ -3,7 +3,10 @@ export default function PiePagina() {
     <footer className="footer-principal">
       <section>
         <h2>Explora Araucanía</h2>
-        <p>Descubre bosques, volcanes y lagos de la región.</p>
+        <p>
+          Descubre los secretos mejor guardados de La Araucanía.
+          Bosques de araucarias, volcanes y lagos te esperan.
+        </p>
       </section>
       <section>
         <h2>Contacto</h2>

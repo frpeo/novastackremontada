@@ -7,6 +7,7 @@ import DetalleRuta from "./paginas/DetalleRuta.jsx";
 import Emprendimientos from "./paginas/Emprendimientos.jsx";
 import ProponerRuta from "./paginas/ProponerRuta.jsx";
 import NoEncontrada from "./paginas/NoEncontrada.jsx";
+import MapaExplorador from "./components/MapaExplorador.jsx";
 
 function App() {
   return (
@@ -17,9 +18,17 @@ function App() {
           Versión publicada: las reseñas y sugerencias se guardan solo en este navegador y no se comparten con otros visitantes.
         </p>
       )}
-      <main>
+      <main className="contenido-aplicacion">
         <Routes>
           <Route path="/" element={<Inicio />} />
+          <Route
+            path="/mapa"
+            element={
+              <div className="pagina-mapa">
+                <MapaExplorador />
+              </div>
+            }
+          />
           <Route path="/rutas" element={<Rutas />} />
           <Route path="/rutas/:id" element={<DetalleRuta />} />
           <Route path="/emprendimientos" element={<Emprendimientos />} />

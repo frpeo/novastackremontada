@@ -148,12 +148,13 @@ input {
 
 .navegacion-aplicacion details[open] > ul {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 20px);
   right: 0;
-  z-index: 20;
+  z-index: 30;
   display: grid;
   min-width: 190px;
-  padding: 6px;
+  padding: 8px;
+  justify-items: stretch;
   background: var(--crema);
   border: 1px solid var(--borde);
   border-radius: 10px;
@@ -162,6 +163,9 @@ input {
 
 .navegacion-aplicacion details[open] > ul a {
   width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: 7px;
 }
 
 .navegacion-aplicacion details[open] > ul a::after {
@@ -350,6 +354,8 @@ input {
 }
 
 .eventos-inicio ul {
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 

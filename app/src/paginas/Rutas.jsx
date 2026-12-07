@@ -32,7 +32,7 @@ export default function Rutas() {
   return (
     <>
       <div className="filtros" aria-label="Filtrar rutas por dificultad">
-        {["todas", "baja", "media", "por confirmar"].map((opcion) => (
+        {["todas", "baja", "media"].map((opcion) => (
           <button
             type="button"
             key={opcion}

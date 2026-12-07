@@ -48,8 +48,7 @@ export default function BiodiversidadRuta({ latitud, longitud }) {
         const resultados = datos.results.map((observacion) => {
           if (
             !Number.isInteger(observacion.id) ||
-            typeof observacion.taxon?.name !== "string" ||
-            typeof observacion.uri !== "string"
+            typeof observacion.taxon?.name !== "string"
           ) {
             throw new Error("La API devolvió una observación incompleta.");
           }
@@ -58,7 +57,7 @@ export default function BiodiversidadRuta({ latitud, longitud }) {
             id: observacion.id,
             nombre: observacion.taxon.preferred_common_name || observacion.taxon.name,
             fecha: observacion.observed_on,
-            url: observacion.uri,
+            url: `https://www.inaturalist.org/observations/${observacion.id}`,
           };
         });
 

@@ -329,6 +329,42 @@ input {
   font-weight: 700;
 }
 
+.mapa-ruta {
+  max-width: 640px;
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid #d2e3d5;
+  border-radius: 12px;
+  background: var(--blanco);
+}
+
+.mapa-ruta h3 {
+  margin: 0 0 12px;
+  color: var(--verde-oscuro);
+}
+
+.mapa-ruta__canvas {
+  width: 100%;
+  height: 320px;
+  border-radius: 8px;
+}
+
+.mapa-ruta__marcador {
+  border: 3px solid var(--blanco) !important;
+  border-radius: 50%;
+  background: var(--turquesa) !important;
+  box-shadow: 0 1px 5px rgba(21, 61, 48, .55);
+}
+
+.mapa-ruta p {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.mapa-ruta a {
+  color: var(--verde-oscuro);
+}
+
 .aviso-publicacion {
   margin: 0;
   padding: 12px 5%;

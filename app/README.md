@@ -28,6 +28,8 @@ Open-Meteo; necesitan conexión a internet y muestran su detalle al activar el b
 El detalle de las rutas con coordenadas también consulta iNaturalist para mostrar hasta cinco
 observaciones de biodiversidad cercanas. Esta consulta es independiente del clima y no requiere
 autenticación.
+El detalle también muestra un mapa interactivo con Leaflet y OpenStreetMap; desde allí se puede
+abrir KartaView (antes OpenStreetView) para explorar imágenes a nivel de calle de la zona.
 
 `npm run build` genera la aplicación estática en la carpeta `aplicacion/` de la raíz del proyecto.
 

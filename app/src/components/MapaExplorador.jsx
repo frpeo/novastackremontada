@@ -4,8 +4,8 @@ import "leaflet/dist/leaflet.css";
 
 const ubicacionInicial = {
   display_name: "Temuco, Provincia de Cautín, Región de La Araucanía, Chile",
-  lat: -38.7358908,
-  lon: -72.590538,
+  lat: -38.8,
+  lon: -71.7,
 };
 
 const URL_INTERMEDIARIO =
@@ -20,9 +20,7 @@ export default function MapaExplorador({ onLocationSelected }) {
   const [consulta, setConsulta] = useState("");
   const [solicitud, setSolicitud] = useState(null);
   const [ubicacion, setUbicacion] = useState(null);
-  const [estado, setEstado] = useState(
-    "Busca un lugar público de Chile para ubicarlo en el mapa.",
-  );
+  const [estado, setEstado] = useState("");
   const [buscando, setBuscando] = useState(false);
 
   useEffect(() => {
@@ -30,7 +28,7 @@ export default function MapaExplorador({ onLocationSelected }) {
 
     const mapa = L.map(contenedorMapa.current).setView(
       [ubicacionInicial.lat, ubicacionInicial.lon],
-      12,
+      8,
     );
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -182,9 +180,12 @@ export default function MapaExplorador({ onLocationSelected }) {
 
   return (
     <section className="mapa-explorador" aria-labelledby="titulo-mapa-explorador">
-      <h2 id="titulo-mapa-explorador">Explora lugares en el mapa</h2>
+      <h2 id="titulo-mapa-explorador">Mapa de La Araucanía</h2>
       <form className="buscador-ubicacion" onSubmit={enviar}>
         <label htmlFor="consulta-ubicacion">Lugar o dirección pública en Chile</label>
+        <p className="mapa-explorador__ayuda" id="ayuda-ubicacion">
+          Por ejemplo, Temuco o Pucón. Evita ingresar domicilios particulares o datos personales.
+        </p>
         <div>
           <input
             id="consulta-ubicacion"
@@ -192,7 +193,7 @@ export default function MapaExplorador({ onLocationSelected }) {
             maxLength={200}
             value={consulta}
             onChange={(evento) => setConsulta(evento.target.value)}
-            placeholder="Ej.: Cerro Ñielol, Temuco"
+            aria-describedby="ayuda-ubicacion"
             autoComplete="off"
           />
           <button type="submit" className="boton" disabled={buscando}>
@@ -202,9 +203,6 @@ export default function MapaExplorador({ onLocationSelected }) {
       </form>
       <p className="mapa-explorador__estado" role="status" aria-live="polite">
         {estado}
-      </p>
-      <p className="mapa-explorador__privacidad">
-        Busca lugares y direcciones públicas; no envíes domicilios particulares ni datos personales.
       </p>
       {ubicacion && (
         <p className="mapa-explorador__resultado">

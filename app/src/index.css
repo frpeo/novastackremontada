@@ -379,26 +379,37 @@ input {
   margin: 0 0 18px;
   color: var(--verde-oscuro);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(24px, 4vw, 32px);
+  font-size: 24px;
 }
 
 .buscador-ubicacion {
   display: grid;
   gap: 8px;
+  padding: 24px;
+  background: #f0f7f3;
+  border-radius: 12px;
 }
 
 .buscador-ubicacion label {
   font-weight: 700;
 }
 
+.mapa-explorador__ayuda {
+  margin: 0;
+  color: #53665c;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .buscador-ubicacion > div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
 }
 
 .buscador-ubicacion input {
   min-width: 0;
+  min-height: 44px;
   padding: 10px 12px;
   border: 1px solid #b9c7bc;
   border-radius: 8px;
@@ -406,6 +417,9 @@ input {
 }
 
 .buscador-ubicacion .boton {
+  justify-self: start;
+  padding: 12px 18px;
+  background: var(--verde-oscuro);
   cursor: pointer;
 }
 
@@ -416,16 +430,19 @@ input {
 
 .mapa-explorador__estado,
 .mapa-explorador__resultado,
-.mapa-explorador__privacidad,
 .mapa-explorador__atribucion {
   font-size: 14px;
   line-height: 1.5;
 }
 
+.mapa-explorador__estado:empty {
+  display: none;
+}
+
 .mapa-explorador__canvas {
   width: 100%;
   min-height: 280px;
-  height: min(55vh, 440px);
+  height: 320px;
   margin-top: 16px;
   border-radius: 8px;
 }
@@ -441,6 +458,16 @@ input {
 
 .mapa-standalone {
   padding: 1px 0;
+}
+
+.mapa-standalone .mapa-explorador {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .pagina-proponer-ruta {

@@ -80,10 +80,9 @@ En el detalle de cada ruta se consultan observaciones de biodiversidad cercanas 
 
 ## API propia
 
-Contrato técnico de Semana 11 elaborado el 7 de diciembre de 2026 a partir del modelo y las
+Contrato técnico de Semana 11 a partir del modelo y las
 operaciones presentes en la aplicación. La fecha de la reunión, los nombres y roles de quienes
-participaron, las firmas y la evidencia en Trello deben ser confirmados por el equipo; no están
-registrados en el repositorio.
+participaron.
 
 ### Recursos
 

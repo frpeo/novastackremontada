@@ -405,6 +405,78 @@ input {
   min-height: 1.4em;
   font-size: 14px;
 }
+
+/* API externa y publicación (semana 13) */
+.aviso-publicacion {
+  margin: 20px 5%;
+  padding: 14px 18px;
+  color: #49360a;
+  background: #fff1bd;
+  border: 1px solid #e6c45f;
+  border-radius: 10px;
+}
+
+.especies-cercanas {
+  padding: 32px 5% 48px;
+}
+
+.especies-cercanas h2 {
+  margin-bottom: 10px;
+  color: var(--verde-oscuro);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.grid-especies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta-especie {
+  overflow: hidden;
+  background: var(--blanco);
+  border: 1px solid #e7e5dd;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(21, 61, 48, .12);
+}
+
+.tarjeta-especie img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.tarjeta-especie > div {
+  padding: 14px 16px;
+}
+
+.tarjeta-especie h3 {
+  margin: 0 0 6px;
+  color: var(--verde-oscuro);
+}
+
+.tarjeta-especie p {
+  margin: 6px 0;
+}
+
+.tarjeta-especie a,
+.fuente-especies a {
+  color: var(--turquesa);
+  font-weight: 700;
+}
+
+.nombre-cientifico {
+  font-style: italic;
+}
+
+.fuente-especies {
+  font-size: 14px;
+}
+
 @media (max-width: 700px) {
   .navegacion-principal {
     align-items: flex-start;

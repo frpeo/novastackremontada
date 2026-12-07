@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths:
       - "app/**"
+      - "aplicacion/**"
+      - "index.html"
+      - "css/**"
+      - "img/**"
+      - "js/**"
+      - "pages/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -31,11 +37,14 @@ jobs:
         working-directory: app
       - run: npm run build
         working-directory: app
-        env:
-          VITE_BASE_PATH: /novastackremontada/
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -R css img js pages aplicacion _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: app/dist
+          path: _site
 
   deploy:
     environment:

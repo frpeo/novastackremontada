@@ -5,9 +5,9 @@ export default function AvisoPublicacion() {
 
   return (
     <p className="aviso-publicacion" role="note">
-      Estás viendo la versión publicada. Las rutas y los emprendimientos vienen con la
-      aplicación. Las reseñas se guardan solo en este navegador y no se comparten entre
-      visitantes. iNaturalist sí muestra observaciones en vivo.
+      Estás viendo la versión publicada. Rutas, emprendimientos y reseñas dependen de la
+      API propia, disponible en local y para la demostración. Las observaciones de
+      iNaturalist sí están en vivo.
     </p>
   );
 }

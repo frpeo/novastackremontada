@@ -35,9 +35,11 @@ export default function ClimaLugar({ lugar }) {
       {!actual && <p className="clima-estado" role="status">Cargando clima…</p>}
       {actual?.error && <p className="clima-estado" role="alert">{actual.error}</p>}
       {clima && <>
+        <p className="clima-estado" role="status" aria-live="polite">Clima actualizado.</p>
         <p>Temperatura: <span className="clima-temperatura">{clima.temperature_2m} °C</span></p>
         <p>Viento: <span className="clima-viento">{clima.wind_speed_10m} km/h</span></p>
         <p>Cielo: <span className="clima-cielo">{describirCielo(clima.weather_code)}</span></p>
+        <p className="clima-etiqueta-aviso">Avisos:</p>
         <p className="clima-aviso">{clima.temperature_2m < 8 ? "Hace frío: lleva abrigo."
           : clima.wind_speed_10m > 40 ? "Viento fuerte: evita los miradores."
             : "Confirma las condiciones de acceso antes de salir."}</p>

@@ -172,6 +172,7 @@
     margin-bottom: 12px;
     color: var(--texto-suave);
     font-size: 15px;
+    font-weight: 400;
     line-height: 1.5;
 }
 
@@ -205,6 +206,12 @@
     font-size: 15px;
     font-weight: 600;
     line-height: 1.5;
+}
+
+.vista-lugares .clima-ruta .clima-etiqueta-aviso {
+    margin: 8px 0 4px;
+    color: var(--texto);
+    font-size: 15px;
 }
 
 .vista-lugares .clima-ruta .clima-aviso[hidden] {

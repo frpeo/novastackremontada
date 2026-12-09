@@ -52,7 +52,7 @@ input {
   gap: 20px;
   padding: 16px 5%;
   background: var(--crema);
-  border-bottom: 3px solid var(--dorado);
+  border-bottom: 2px solid var(--dorado);
   box-shadow: 0 3px 16px rgba(21, 61, 48, .1);
 }
 
@@ -108,6 +108,11 @@ input {
 .navegacion-principal nav a.activo,
 .navegacion-principal nav a:hover,
 .navegacion-aplicacion summary:hover {
+  color: var(--turquesa);
+  background: var(--verde-claro);
+}
+
+.navegacion-aplicacion details[open] > summary {
   color: var(--turquesa);
   background: var(--verde-claro);
 }
@@ -168,7 +173,7 @@ input {
 
 .navegacion-aplicacion details[open] > ul {
   position: absolute;
-  top: calc(100% + 20px);
+  top: calc(100% + 6px);
   right: 0;
   z-index: 30;
   display: grid;
@@ -1253,9 +1258,14 @@ input {
 
 @media (min-width: 768px) {
   .navegacion-principal {
+    min-height: 60px;
     flex-wrap: nowrap;
-    gap: 20px;
-    padding: 16px 30px;
+    gap: clamp(12px, 2vw, 28px);
+    padding: 8px clamp(16px, 2vw, 40px);
+  }
+
+  .navegacion-principal .logo {
+    font-size: 26px;
   }
 
   .navegacion-principal nav {
@@ -1265,7 +1275,15 @@ input {
 
   .navegacion-principal nav ul {
     justify-content: flex-end;
-    gap: 6px;
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+
+  .navegacion-principal nav a,
+  .navegacion-aplicacion summary {
+    padding: 8px 10px;
+    font-size: 13px;
+    white-space: nowrap;
   }
 
   .navegacion-principal .menu-boton {
@@ -1274,28 +1292,8 @@ input {
 }
 
 @media (min-width: 1100px) {
-  .navegacion-principal {
-    padding: 17px 50px;
-  }
-
   .navegacion-principal nav ul {
-    gap: 12px;
-  }
-
-  .navegacion-principal nav a,
-  .navegacion-aplicacion summary {
-    padding: 11px 15px;
-    font-size: 15px;
-  }
-
-  .navegacion-principal nav a::after {
-    right: 15px;
-    left: 15px;
-  }
-
-  .navegacion-principal nav a:hover::after,
-  .navegacion-principal nav a.activo::after {
-    transform: scaleX(1);
+    gap: 4px;
   }
 }
 

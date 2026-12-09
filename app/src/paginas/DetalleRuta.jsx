@@ -43,41 +43,43 @@ export default function DetalleRuta() {
   return (
     <section className="detalle-ruta">
       <h1>Detalle de la ruta</h1>
-      <article className="tarjeta-ruta detalle">
-        <img src={ruta.imagen} alt={ruta.alt} />
-        <h2>{ruta.nombre}</h2>
-        <p>
-          {Number.isFinite(ruta.distanciaKm)
-            ? `${ruta.distanciaKm} km`
-            : "Distancia por confirmar"}
-          {" · dificultad "}
-          {ruta.dificultad || "por confirmar"}
-        </p>
-        {ruta.accesible && <span className="sello">Accesible</span>}
-        {ruta.descripcion && <p>{ruta.descripcion}</p>}
-      </article>
+      <div className="detalle-ruta__resumen">
+        <article className="tarjeta-ruta detalle">
+          <img src={ruta.imagen} alt={ruta.alt} />
+          <h2>{ruta.nombre}</h2>
+          <p>
+            {Number.isFinite(ruta.distanciaKm)
+              ? `${ruta.distanciaKm} km`
+              : "Distancia por confirmar"}
+            {" · dificultad "}
+            {ruta.dificultad || "por confirmar"}
+          </p>
+          {ruta.accesible && <span className="sello">Accesible</span>}
+          {ruta.descripcion && <p>{ruta.descripcion}</p>}
+        </article>
+        {Number.isFinite(ruta.latitud) && Number.isFinite(ruta.longitud) && (
+          <MapaRuta
+            nombre={ruta.nombre}
+            latitud={ruta.latitud}
+            longitud={ruta.longitud}
+          />
+        )}
+      </div>
       {Number.isFinite(ruta.latitud) && Number.isFinite(ruta.longitud) && (
-        <MapaRuta
-          nombre={ruta.nombre}
-          latitud={ruta.latitud}
-          longitud={ruta.longitud}
-        />
-      )}
-      {Number.isFinite(ruta.latitud) && Number.isFinite(ruta.longitud) && (
-        <ClimaRuta
-          key={ruta.id}
-          latitud={ruta.latitud}
-          longitud={ruta.longitud}
-          rutaId={ruta.id}
-          nombreLugar={ruta.nombre}
-        />
-      )}
-      {Number.isFinite(ruta.latitud) && Number.isFinite(ruta.longitud) && (
-        <BiodiversidadRuta
-          key={`biodiversidad-${ruta.id}`}
-          latitud={ruta.latitud}
-          longitud={ruta.longitud}
-        />
+        <div className="detalle-ruta__complementos">
+          <ClimaRuta
+            key={ruta.id}
+            latitud={ruta.latitud}
+            longitud={ruta.longitud}
+            rutaId={ruta.id}
+            nombreLugar={ruta.nombre}
+          />
+          <BiodiversidadRuta
+            key={`biodiversidad-${ruta.id}`}
+            latitud={ruta.latitud}
+            longitud={ruta.longitud}
+          />
+        </div>
       )}
       <Sugerencias
         rutaId={ruta.id}

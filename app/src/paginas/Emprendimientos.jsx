@@ -10,7 +10,6 @@ export default function Emprendimientos() {
   const [emprendimientos, setEmprendimientos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
-  const [comuna, setComuna] = useState("todas");
 
   useEffect(() => {
     async function cargarEmprendimientos() {
@@ -24,11 +23,6 @@ export default function Emprendimientos() {
     }
     cargarEmprendimientos();
   }, []);
-
-  const visibles =
-    comuna === "todas"
-      ? emprendimientos
-      : emprendimientos.filter((item) => item.comuna === comuna);
 
   return (
     <div className="pagina-emprendimientos">
@@ -53,24 +47,12 @@ export default function Emprendimientos() {
         {cargando && <p className="emprendimientos-estado" role="status">Cargando emprendimientos…</p>}
         {!cargando && error && <p className="emprendimientos-estado error" role="alert">{error}</p>}
         {!cargando && !error && (
-          <div className="filtros filtros-emprendimientos" aria-label="Filtrar emprendimientos por comuna">
-            {["todas", "Temuco", "Pucón"].map((opcion) => (
-              <button
-                type="button"
-                key={opcion}
-                aria-pressed={comuna === opcion}
-                onClick={() => setComuna(opcion)}
-              >
-                {opcion === "todas" ? "Todas" : opcion}
-              </button>
-            ))}
-          </div>
-        )}
-        {!cargando && !error && (
-          <ListaEmprendimientos
-            emprendimientos={visibles}
-            titulo=""
-          />
+          <>
+            <ListaEmprendimientos emprendimientos={emprendimientos} />
+            <p className="emprendimientos-catalogo__enlace">
+              <Link to="/gastronomia">Ver restaurantes y cafeterías de La Araucanía</Link>
+            </p>
+          </>
         )}
       </section>
 
@@ -84,7 +66,6 @@ export default function Emprendimientos() {
         <h2 id="titulo-ubicacion-emprendimientos">Ubicación de los emprendimientos</h2>
         <p>Explora las diferentes zonas de La Araucanía donde se encuentran los emprendimientos locales.</p>
         <p>Mapa de ubicaciones disponible próximamente.</p>
-        <Link to="/gastronomia">Ver restaurantes y cafeterías de La Araucanía</Link>
       </section>
     </div>
   );

@@ -11,6 +11,10 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.pagina-emprendimientos a {
+  color: inherit;
+}
+
 .emprendimientos-hero {
   position: relative;
   display: flex;
@@ -84,29 +88,6 @@
   line-height: 1.6;
 }
 
-.pagina-emprendimientos .filtros-emprendimientos {
-  gap: 8px;
-  padding: 20px 0 0;
-}
-
-.pagina-emprendimientos .filtros-emprendimientos button {
-  min-height: 44px;
-  padding: 10px 16px;
-  color: var(--emprendimientos-verde-oscuro);
-  background: #fff;
-  border: 1px solid var(--emprendimientos-verde-oscuro);
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color .2s ease, background-color .2s ease;
-}
-
-.pagina-emprendimientos .filtros-emprendimientos button:hover,
-.pagina-emprendimientos .filtros-emprendimientos button[aria-pressed="true"] {
-  color: #fff;
-  background: var(--emprendimientos-verde-oscuro);
-}
-
 .pagina-emprendimientos .lista-emprendimientos {
   padding: 22px 0 0;
 }
@@ -121,7 +102,7 @@
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  padding: 0;
+  padding: 24px;
   background: #fff;
   border: 1px solid var(--emprendimientos-borde);
   border-radius: 14px;
@@ -134,75 +115,67 @@
   box-shadow: 0 10px 24px rgba(21, 61, 48, .16);
 }
 
+.tarjeta-emprendimiento__figura {
+  position: relative;
+  margin: -24px -24px 22px;
+}
+
+.tarjeta-emprendimiento__figura::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .45), transparent 65%);
+  content: "";
+}
+
 .pagina-emprendimientos .tarjeta-emprendimiento img {
+  display: block;
   width: 100%;
-  height: 180px;
+  height: 160px;
   object-fit: cover;
 }
 
-.tarjeta-emprendimiento__contenido {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  padding: 18px 20px 20px;
-  overflow-wrap: anywhere;
-}
-
-.pagina-emprendimientos .tarjeta-emprendimiento .tarjeta-emprendimiento__rubro {
-  align-self: flex-start;
-  margin: 0 0 10px;
-  padding: 6px 10px;
-  color: var(--emprendimientos-verde-oscuro);
-  background: var(--emprendimientos-verde-claro);
-  border-radius: 999px;
-  font-size: .82rem;
+.tarjeta-emprendimiento__figura figcaption {
+  position: absolute;
+  z-index: 1;
+  bottom: 18px;
+  left: 24px;
+  color: #fff;
+  font-size: 13px;
   font-weight: 700;
+  letter-spacing: 1px;
 }
 
 .pagina-emprendimientos .tarjeta-emprendimiento h3 {
-  margin: 0 0 14px;
+  margin: 0 0 15px;
   color: var(--emprendimientos-verde-oscuro);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 23px;
 }
 
-.tarjeta-emprendimiento__detalles {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-}
-
-.tarjeta-emprendimiento__detalles div {
-  display: grid;
-  gap: 3px;
-}
-
-.tarjeta-emprendimiento__detalles dt {
-  color: var(--emprendimientos-suave);
-  font-size: .85rem;
-  font-weight: 600;
-}
-
-.tarjeta-emprendimiento__detalles dd {
-  margin: 0;
+.pagina-emprendimientos .tarjeta-emprendimiento p {
+  margin: 9px 0;
   font-size: 15px;
   line-height: 1.6;
 }
 
-.tarjeta-emprendimiento__detalles div:nth-child(3) dd {
+.pagina-emprendimientos .tarjeta-emprendimiento p:first-of-type {
+  color: var(--emprendimientos-suave);
+}
+
+.pagina-emprendimientos .tarjeta-emprendimiento p:nth-of-type(3) {
   color: var(--emprendimientos-cafe);
   font-size: 17px;
   font-weight: 700;
 }
 
-.tarjeta-emprendimiento__detalles div:nth-child(4) {
-  padding-top: 12px;
+.pagina-emprendimientos .tarjeta-emprendimiento p:nth-of-type(4) {
+  margin-top: 16px;
+  padding-top: 15px;
   border-top: 1px solid var(--emprendimientos-borde);
 }
 
-.tarjeta-emprendimiento__sustentabilidad {
-  margin: auto 0 0;
+.pagina-emprendimientos .tarjeta-emprendimiento .sustentabilidad {
+  margin: 9px 0 0;
   padding: 10px 12px;
   color: var(--emprendimientos-verde-oscuro);
   background: var(--emprendimientos-verde-claro);

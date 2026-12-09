@@ -1,6 +1,7 @@
 export default function TarjetaEmprendimiento({
+  ancla,
   nombre,
-  rubro,
+  categoria,
   comuna,
   productos,
   rangoPrecios,
@@ -10,30 +11,20 @@ export default function TarjetaEmprendimiento({
   alt,
 }) {
   return (
-    <article className="tarjeta-emprendimiento">
-      {imagen && <img src={imagen} alt={alt} />}
+    <article className="tarjeta-emprendimiento" id={ancla}>
+      {imagen && (
+        <figure className="tarjeta-emprendimiento__figura">
+          <img src={imagen} alt={alt} />
+          <figcaption>{categoria}</figcaption>
+        </figure>
+      )}
       <div className="tarjeta-emprendimiento__contenido">
-        <p className="tarjeta-emprendimiento__rubro">{rubro}</p>
         <h3>{nombre}</h3>
-        <dl className="tarjeta-emprendimiento__detalles">
-          <div>
-            <dt>Ubicación</dt>
-            <dd>{comuna}, La Araucanía</dd>
-          </div>
-          <div>
-            <dt>Productos</dt>
-            <dd>{productos}</dd>
-          </div>
-          <div>
-            <dt>Rango de precios</dt>
-            <dd>{rangoPrecios}</dd>
-          </div>
-          <div>
-            <dt>Contacto</dt>
-            <dd>{contacto}</dd>
-          </div>
-        </dl>
-        <p className="tarjeta-emprendimiento__sustentabilidad">
+        <p><strong>Ubicación:</strong> {comuna}, La Araucanía</p>
+        <p><strong>Productos:</strong> {productos}</p>
+        <p><strong>Rango de precios:</strong> {rangoPrecios}</p>
+        <p><strong>Contacto:</strong> {contacto}</p>
+        <p className="sustentabilidad">
           <strong>Sustentabilidad:</strong> {sustentabilidad}
         </p>
       </div>

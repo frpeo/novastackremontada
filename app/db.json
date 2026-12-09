@@ -63,6 +63,10 @@
       "nombre": "Raíces del Ñielol",
       "rubro": "Tejidos de lana y artesanías",
       "comuna": "Temuco",
+      "productos": "Tejidos de lana, artesanías de madera y recuerdos.",
+      "rangoPrecios": "$5.000 a $25.000 CLP",
+      "contacto": "Por definir",
+      "sustentabilidad": "Sí (dato ficticio).",
       "imagen": "img/raices-del-nielol.png",
       "alt": "Emprendimiento Raíces del Ñielol"
     },
@@ -71,6 +75,10 @@
       "nombre": "Sabores del Volcán",
       "rubro": "Mermeladas, miel y chocolates artesanales",
       "comuna": "Pucón",
+      "productos": "Mermeladas, miel, chocolates y alimentos artesanales.",
+      "rangoPrecios": "$3.000 a $15.000 CLP",
+      "contacto": "Por definir",
+      "sustentabilidad": "Sin información.",
       "imagen": "img/sabores-del-volcan.png",
       "alt": "Emprendimiento Sabores del Volcán"
     }

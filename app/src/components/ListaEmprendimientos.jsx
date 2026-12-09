@@ -17,6 +17,10 @@ export default function ListaEmprendimientos({
             nombre={emprendimiento.nombre}
             rubro={emprendimiento.rubro}
             comuna={emprendimiento.comuna}
+            productos={emprendimiento.productos}
+            rangoPrecios={emprendimiento.rangoPrecios}
+            contacto={emprendimiento.contacto}
+            sustentabilidad={emprendimiento.sustentabilidad}
             imagen={emprendimiento.imagen}
             alt={emprendimiento.alt}
           />

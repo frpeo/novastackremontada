@@ -140,22 +140,75 @@
   object-fit: cover;
 }
 
+.tarjeta-emprendimiento__contenido {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+  overflow-wrap: anywhere;
+}
+
+.pagina-emprendimientos .tarjeta-emprendimiento .tarjeta-emprendimiento__rubro {
+  align-self: flex-start;
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  color: var(--emprendimientos-verde-oscuro);
+  background: var(--emprendimientos-verde-claro);
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
 .pagina-emprendimientos .tarjeta-emprendimiento h3 {
-  margin: 18px 20px 12px;
+  margin: 0 0 14px;
   color: var(--emprendimientos-verde-oscuro);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 23px;
 }
 
-.pagina-emprendimientos .tarjeta-emprendimiento p {
-  margin: 8px 20px;
+.tarjeta-emprendimiento__detalles {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.tarjeta-emprendimiento__detalles div {
+  display: grid;
+  gap: 3px;
+}
+
+.tarjeta-emprendimiento__detalles dt {
+  color: var(--emprendimientos-suave);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.tarjeta-emprendimiento__detalles dd {
+  margin: 0;
   font-size: 15px;
   line-height: 1.6;
 }
 
-.pagina-emprendimientos .tarjeta-emprendimiento p:last-child {
-  margin-bottom: 20px;
-  color: var(--emprendimientos-suave);
+.tarjeta-emprendimiento__detalles div:nth-child(3) dd {
+  color: var(--emprendimientos-cafe);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tarjeta-emprendimiento__detalles div:nth-child(4) {
+  padding-top: 12px;
+  border-top: 1px solid var(--emprendimientos-borde);
+}
+
+.tarjeta-emprendimiento__sustentabilidad {
+  margin: auto 0 0;
+  padding: 10px 12px;
+  color: var(--emprendimientos-verde-oscuro);
+  background: var(--emprendimientos-verde-claro);
+  border-radius: 8px;
+  font-size: .9rem;
+  line-height: 1.5;
 }
 
 .emprendimientos-ubicacion {

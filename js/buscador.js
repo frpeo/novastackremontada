@@ -23,7 +23,7 @@
         ['Raíces del Ñielol', 'Emprendimiento · Ejemplo ficticio', 'Ficha ilustrativa; no corresponde a un negocio verificado.', 'emprendimientos artesanias sustentabilidad', 'pages/emprendimientos.html#raices-del-nielol'],
         ['Sabores del Volcán', 'Emprendimiento · Ejemplo ficticio', 'Ficha ilustrativa; no corresponde a un negocio verificado.', 'emprendimientos miel comida gastronomia productos', 'pages/emprendimientos.html#gastronomia'],
         ['Guías de viaje', 'Guías', 'Información de guías y zonas de recorrido por definir.', 'guias turismo recorridos', 'pages/guias.html'],
-        ['Clima', 'Clima', 'Datos estáticos de ejemplo; no es un pronóstico en tiempo real.', 'clima pronostico tiempo temperatura ciudades', 'pages/clima.html'],
+        ['Clima', 'Clima', 'Pronóstico actualizado de Open-Meteo para ciudades de La Araucanía.', 'clima pronostico tiempo temperatura ciudades open-meteo', 'pages/clima.html'],
         ['Mapa de La Araucanía', 'Mapa provisional', 'El mapa interactivo está pendiente de implementación.', 'mapa ubicacion destinos', 'index.html#mapa']
     ].map(([titulo, categoria, descripcion, etiquetas, href]) => ({ titulo, categoria, descripcion, etiquetas, href }));
 

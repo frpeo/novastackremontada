@@ -1,11 +1,8 @@
 <!--
     Página: Clima - EcoRuta Temuco
 
-    Muestra el clima "actual" y el pronóstico de las
-    principales ciudades de La Araucanía.
-
-    Los datos son de ejemplo. Próximamente se podrá
-    consultar el clima actualizado en tiempo real.
+    Muestra el clima actual y el pronóstico de las
+    principales ciudades de La Araucanía usando Open-Meteo.
 -->
 
 <!DOCTYPE html>
@@ -22,6 +19,7 @@
     <link rel="stylesheet" href="../css/distribucion.css">
     <link rel="stylesheet" href="../css/footer.css">
     <script src="../js/menu.js" defer></script>
+    <script src="../js/clima-pagina.js" defer></script>
 </head>
 <body>
 
@@ -69,17 +67,20 @@
                     <option value="melipeuco">Melipeuco</option>
                     <option value="carahue">Carahue</option>
                 </select>
-                <p class="nota">Datos de ejemplo. Próximamente podrás consultar el clima actualizado en tiempo real.</p>
+                <p class="nota" id="clima-estado" role="status" aria-live="polite">Cargando clima…</p>
+                <p class="nota">
+                    Datos de <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>.
+                </p>
             </section>
 
             <!-- ===== Clima actual ===== -->
             <section class="tarjeta tarjeta-actual">
                 <h2>Clima actual</h2>
                 <div class="actual-principal">
-                    <span class="icono-grande" role="img" aria-label="Parcialmente nublado">⛅</span>
-                    <p class="temperatura">16<span>°C</span></p>
+                    <span class="icono-grande" role="img" aria-label="Cargando clima">⏳</span>
+                    <p class="temperatura">--<span>°C</span></p>
                     <div>
-                        <p class="estado">Parcialmente nublado</p>
+                        <p class="estado">Cargando</p>
                         <p class="lugar">Temuco, hoy</p>
                     </div>
                 </div>
@@ -87,15 +88,15 @@
                 <ul class="detalles">
                     <li>
                         <span class="detalle-nombre">Humedad</span>
-                        <span class="detalle-valor">65 %</span>
+                        <span class="detalle-valor" id="humedad-actual">-- %</span>
                     </li>
                     <li>
                         <span class="detalle-nombre">Viento</span>
-                        <span class="detalle-valor">22 km/h</span>
+                        <span class="detalle-valor" id="viento-actual">-- km/h</span>
                     </li>
                     <li>
                         <span class="detalle-nombre">Sensación térmica</span>
-                        <span class="detalle-valor">14 °C</span>
+                        <span class="detalle-valor" id="sensacion-actual">-- °C</span>
                     </li>
                 </ul>
             </section>
@@ -106,21 +107,21 @@
                 <ul class="pronostico">
                     <li class="dia">
                         <h3>Hoy</h3>
-                        <span class="icono-dia" aria-hidden="true">☁️</span>
-                        <p class="dia-estado">Nublado</p>
-                        <p class="dia-temps"><strong>17°</strong> / 10°</p>
+                        <span class="icono-dia" aria-hidden="true">--</span>
+                        <p class="dia-estado">Cargando</p>
+                        <p class="dia-temps"><strong>--°</strong> / --°</p>
                     </li>
                     <li class="dia">
                         <h3>Mañana</h3>
-                        <span class="icono-dia" aria-hidden="true">☀️</span>
-                        <p class="dia-estado">Despejado</p>
-                        <p class="dia-temps"><strong>16°</strong> / 10°</p>
+                        <span class="icono-dia" aria-hidden="true">--</span>
+                        <p class="dia-estado">Cargando</p>
+                        <p class="dia-temps"><strong>--°</strong> / --°</p>
                     </li>
                     <li class="dia">
                         <h3>Pasado mañana</h3>
-                        <span class="icono-dia" aria-hidden="true">🌧️</span>
-                        <p class="dia-estado">Lluvia ocasional</p>
-                        <p class="dia-temps"><strong>13°</strong> / 8°</p>
+                        <span class="icono-dia" aria-hidden="true">--</span>
+                        <p class="dia-estado">Cargando</p>
+                        <p class="dia-temps"><strong>--°</strong> / --°</p>
                     </li>
                 </ul>
             </section>

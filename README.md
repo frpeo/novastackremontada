@@ -15,19 +15,20 @@ para reunir en un solo sitio la información turística.
 
 ## Equipo
 
-| Integrante | Participación actual |
-|---|---|
-| Francisco Larenas | Desarrollo y mantenimiento del proyecto |
+| Integrante | Roles asignados | Participación |
+|---|---|---|
+| Francisco Larenas | Developer, QA/Tester, Product Owner y Scrum Master | Desarrollo completo, pruebas, priorización del producto, revisión del trabajo y coordinación del Sprint |
 
-Los roles ágiles individuales del equipo, las fechas de cada contribución y las
-firmas del contrato deben completarse según la información entregada al curso.
+Los roles pueden rotarse dentro del equipo durante los Sprints. En el estado
+actual del repositorio, Francisco Larenas figura como la única persona que realizó
+las contribuciones registradas.
 
 ## Estado
 
 - Sprint: Sprint 3 - Semana 13
 - Rama principal: `main`
 - Publicación: GitHub Pages mediante GitHub Actions
-- Última actualización de esta documentación: 7 de diciembre de 2026
+- Última actualización de esta documentación: 8 de diciembre de 2026
 
 ## Tecnologías
 
@@ -149,6 +150,11 @@ Para activar una API compartida en producción, define `VITE_API_URL` con la URL
 de una API compatible antes de construir.
 
 ## API propia
+
+### Evidencia visual del contrato
+
+- [Tabla del contrato y lista de chequeo](https://imgur.com/a/yes-U7oRxZ6)
+- [Lista de firmas del contrato](https://imgur.com/a/Tf8dfnA)
 
 ### Recursos
 

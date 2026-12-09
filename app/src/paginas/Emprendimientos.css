@@ -229,21 +229,22 @@
   line-height: 1.7;
 }
 
-.emprendimientos-ubicacion a {
+.emprendimientos-ubicacion__boton {
   position: relative;
   display: inline-block;
+  min-height: 44px;
   margin-top: 12px;
-  padding: 14px 24px;
-  color: #fff;
-  background: var(--emprendimientos-cafe);
-  border-radius: 30px;
+  padding: 12px 18px;
+  color: var(--emprendimientos-verde-oscuro);
+  background: #fff;
+  border-radius: 10px;
   font-weight: 700;
   text-decoration: none;
   transition: background-color .25s ease, transform .25s ease;
 }
 
-.emprendimientos-ubicacion a:hover {
-  background: var(--emprendimientos-verde);
+.emprendimientos-ubicacion__boton:hover {
+  background: var(--emprendimientos-verde-claro);
   transform: translateY(-2px);
 }
 
@@ -299,7 +300,7 @@
   }
 
   .pagina-emprendimientos .tarjeta-emprendimiento:hover,
-  .emprendimientos-ubicacion a:hover {
+  .emprendimientos-ubicacion__boton:hover {
     transform: none;
   }
 }

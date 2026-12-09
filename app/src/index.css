@@ -1285,13 +1285,30 @@ input {
 
   .navegacion-principal nav a,
   .navegacion-aplicacion summary {
-    padding: 8px 10px;
-    font-size: 13px;
+    padding: 8px clamp(4px, .45vw, 8px);
+    font-size: clamp(11px, .95vw, 13px);
     white-space: nowrap;
   }
 
   .navegacion-principal .menu-boton {
     display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1149.98px) {
+  .navegacion-principal {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+  }
+
+  .navegacion-principal nav {
+    flex-basis: 100%;
+  }
+
+  .navegacion-principal nav ul {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 }
 

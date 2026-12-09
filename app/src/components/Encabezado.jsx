@@ -15,6 +15,8 @@ const paginasSitio = [
 
 const paginasAplicacion = [
   { texto: "Rutas", to: "/rutas" },
+  { texto: "Proponer ruta", to: "/proponer-ruta" },
+  { texto: "Mapa", to: "/mapa" },
   { texto: "Lugares de interés", to: "/lugares" },
   { texto: "Clima", to: "/clima" },
   { texto: "Eventos", to: "/eventos" },
@@ -23,19 +25,18 @@ const paginasAplicacion = [
   { texto: "Servicios", to: "/servicios" },
   { texto: "Emprendimientos", to: "/emprendimientos" },
   { texto: "Gastronomía", to: "/gastronomia" },
-  { texto: "Proponer ruta", to: "/proponer-ruta" },
 ];
 
 export default function Encabezado() {
   const [menuAbierto, setMenuAbierto] = useState(false);
-  const [categoriaAbierta, setCategoriaAbierta] = useState(null);
+  const [sitioAbierto, setSitioAbierto] = useState(false);
   const cerrarMenu = () => {
     setMenuAbierto(false);
-    setCategoriaAbierta(null);
+    setSitioAbierto(false);
   };
-  const alternarCategoria = (categoria) => (evento) => {
+  const alternarSitio = (evento) => {
     evento.preventDefault();
-    setCategoriaAbierta((actual) => actual === categoria ? null : categoria);
+    setSitioAbierto((abierto) => !abierto);
   };
 
   return (
@@ -51,7 +52,7 @@ export default function Encabezado() {
         aria-label={menuAbierto ? "Cerrar menú principal" : "Abrir menú principal"}
         onClick={() => {
           setMenuAbierto((abierto) => !abierto);
-          setCategoriaAbierta(null);
+          setSitioAbierto(false);
         }}
       >
         <span aria-hidden="true">{menuAbierto ? "×" : "☰"}</span>
@@ -63,16 +64,22 @@ export default function Encabezado() {
               Inicio
             </NavLink>
           </li>
-          <li>
-            <NavLink to="/mapa" className={({ isActive }) => (isActive ? "activo" : "")} onClick={cerrarMenu}>
-              Mapa
-            </NavLink>
-          </li>
+          {paginasAplicacion.map((pagina) => (
+            <li key={pagina.to}>
+              <NavLink
+                to={pagina.to}
+                className={({ isActive }) => (isActive ? "activo" : "")}
+                onClick={cerrarMenu}
+              >
+                {pagina.texto}
+              </NavLink>
+            </li>
+          ))}
           <li className="navegacion-aplicacion">
-            <details open={categoriaAbierta === "sitio"}>
+            <details open={sitioAbierto}>
               <summary
-                aria-expanded={categoriaAbierta === "sitio"}
-                onClick={alternarCategoria("sitio")}
+                aria-expanded={sitioAbierto}
+                onClick={alternarSitio}
               >
                 Sitio
               </summary>
@@ -80,23 +87,6 @@ export default function Encabezado() {
                 {paginasSitio.map((pagina) => (
                   <li key={pagina.href}>
                     <a href={pagina.href} onClick={cerrarMenu}>{pagina.texto}</a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          </li>
-          <li className="navegacion-aplicacion">
-            <details open={categoriaAbierta === "aplicacion"}>
-              <summary
-                aria-expanded={categoriaAbierta === "aplicacion"}
-                onClick={alternarCategoria("aplicacion")}
-              >
-                Aplicación
-              </summary>
-              <ul>
-                {paginasAplicacion.map((pagina) => (
-                  <li key={pagina.to}>
-                    <NavLink to={pagina.to} onClick={cerrarMenu}>{pagina.texto}</NavLink>
                   </li>
                 ))}
               </ul>

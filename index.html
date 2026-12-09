@@ -17,6 +17,7 @@
     <script src="js/menu.js" defer></script>
     <script src="js/buscador.js" defer></script>
     <script src="js/mapa-inicio.js" defer></script>
+    <script src="js/clima-index.js" defer></script>
 </head>
 <body>
     <header class="navegacion-principal">
@@ -98,20 +99,20 @@
                     <option value="carahue">Carahue</option>
                 </select>
 
-            <p><strong>16 °C</strong></p>
-            <p>Parcialmente nublado</p>
+            <p id="clima-temperatura"><strong>Cargando °C</strong></p>
+            <p id="clima-estado" role="status" aria-live="polite">Cargando clima…</p>
 
             <ul>
-                <li>Humedad: 65 %</li>
-                <li>Viento: 22 km/h</li>
-                <li>Sensación térmica: 14 °C</li>
+                <li id="clima-humedad">Humedad: -- %</li>
+                <li id="clima-viento">Viento: -- km/h</li>
+                <li id="clima-sensacion">Sensación térmica: -- °C</li>
             </ul>
 
             <h3>Pronóstico</h3>
-            <ul>
-                <li>Hoy: mínima 10 °C, máxima 14 °C</li>
-                <li>Mañana: mínima 10 °C, máxima 16 °C</li>
-                <li>Próximos días: lluvia ocasional</li>
+            <ul id="pronostico-index">
+                <li>Hoy: mínima -- °C, máxima -- °C</li>
+                <li>Mañana: mínima -- °C, máxima -- °C</li>
+                <li>Pasado mañana: mínima -- °C, máxima -- °C</li>
             </ul>
             <a class="clima-ver-mas" href="pages/clima.html">Ver más</a>
         </article>

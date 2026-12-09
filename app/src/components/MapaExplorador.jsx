@@ -12,7 +12,10 @@ const URL_INTERMEDIARIO =
   import.meta.env.VITE_NOMINATIM_PROXY_URL ||
   (import.meta.env.DEV ? "http://localhost:3002/buscar-ubicacion" : "");
 
-export default function MapaExplorador({ onLocationSelected }) {
+export default function MapaExplorador({
+  onLocationSelected,
+  titulo = "Mapa de La Araucanía",
+}) {
   const contenedorMapa = useRef(null);
   const mapaRef = useRef(null);
   const marcadorRef = useRef(null);
@@ -180,7 +183,7 @@ export default function MapaExplorador({ onLocationSelected }) {
 
   return (
     <section className="mapa-explorador" aria-labelledby="titulo-mapa-explorador">
-      <h2 id="titulo-mapa-explorador">Mapa de La Araucanía</h2>
+      <h2 id="titulo-mapa-explorador">{titulo}</h2>
       <form className="buscador-ubicacion" onSubmit={enviar}>
         <label htmlFor="consulta-ubicacion">Lugar o dirección pública en Chile</label>
         <p className="mapa-explorador__ayuda" id="ayuda-ubicacion">

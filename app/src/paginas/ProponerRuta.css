@@ -1,0 +1,147 @@
+.pagina-proponer-ruta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  width: calc(100% - 32px);
+  max-width: 1160px;
+  margin: 32px auto;
+  text-align: left;
+}
+
+.pagina-proponer-ruta > h1 {
+  margin: 0;
+  color: var(--verde-oscuro);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 4vw, 36px);
+}
+
+.proponer-ruta__ubicacion,
+.proponer-ruta__comunidad {
+  min-width: 0;
+}
+
+.pagina-proponer-ruta .mapa-explorador {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 22px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--turquesa);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(21, 61, 48, .12);
+}
+
+.pagina-proponer-ruta .mapa-explorador h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.pagina-proponer-ruta .buscador-ubicacion {
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.pagina-proponer-ruta .mapa-explorador__canvas {
+  height: 280px;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.pagina-proponer-ruta .mapa-explorador__atribucion {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.proponer-ruta__comunidad {
+  padding: 22px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--dorado);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(21, 61, 48, .12);
+}
+
+.proponer-ruta__comunidad > .sugerencias {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.proponer-ruta__comunidad .sugerencias h3 {
+  margin: 0 0 8px;
+  color: var(--verde-oscuro);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+}
+
+.proponer-ruta__comunidad .sugerencias .estado.error {
+  margin: 0 0 14px;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.proponer-ruta__comunidad .formulario-sugerencia {
+  max-width: none;
+  margin: 14px 0 0;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.proponer-ruta__comunidad .formulario-sugerencia h4 {
+  margin: 0 0 4px;
+  color: var(--verde-oscuro);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+}
+
+.proponer-ruta__comunidad .formulario-sugerencia input,
+.proponer-ruta__comunidad .formulario-sugerencia textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.pagina-proponer-ruta > .proponer-ruta__volver {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0;
+  padding: 12px 18px;
+  color: var(--blanco);
+  background: #92591f;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.pagina-proponer-ruta > .proponer-ruta__volver:hover {
+  background: var(--verde);
+}
+
+@media (min-width: 900px) {
+  .pagina-proponer-ruta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pagina-proponer-ruta > h1,
+  .pagina-proponer-ruta > .proponer-ruta__volver {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .pagina-proponer-ruta {
+    width: calc(100% - 24px);
+    margin: 22px auto;
+    gap: 16px;
+  }
+
+  .pagina-proponer-ruta .mapa-explorador,
+  .proponer-ruta__comunidad {
+    padding: 16px;
+  }
+}

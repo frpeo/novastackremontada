@@ -1,7 +1,9 @@
 import { useCallback, useState } from "react";
+import { Link } from "react-router";
 import FormularioSugerencia from "../components/FormularioSugerencia.jsx";
 import MapaExplorador from "../components/MapaExplorador.jsx";
 import Sugerencias from "../components/Sugerencias.jsx";
+import "./ProponerRuta.css";
 
 export default function ProponerRuta() {
   const [ubicacion, setUbicacion] = useState(null);
@@ -14,24 +16,30 @@ export default function ProponerRuta() {
 
   return (
     <section className="pagina-proponer-ruta" aria-labelledby="titulo-proponer-ruta">
-      <h1 id="titulo-proponer-ruta">Propón una ruta para EcoRuta</h1>
-      <p>
-        Busca un lugar público en Chile para ubicar la propuesta. No ingreses domicilios
-        particulares ni información personal o confidencial.
-      </p>
-      <MapaExplorador onLocationSelected={seleccionarUbicacion} />
-      <FormularioSugerencia
-        tipo="nueva_ruta"
-        sectorExterno={sector}
-        onSectorChange={setSector}
-        ubicacion={ubicacion}
-        onCreada={() => setActualizacion((actual) => actual + 1)}
-      />
-      <Sugerencias
-        tipo="nueva_ruta"
-        titulo="Propuestas de la comunidad"
-        actualizacion={actualizacion}
-      />
+      <h1 id="titulo-proponer-ruta">Proponer ruta</h1>
+      <div className="proponer-ruta__ubicacion">
+        <MapaExplorador
+          titulo="Ubicación de la ruta"
+          onLocationSelected={seleccionarUbicacion}
+        />
+      </div>
+      <div className="proponer-ruta__comunidad">
+        <Sugerencias
+          tipo="nueva_ruta"
+          titulo="Sugerencias de la comunidad"
+          actualizacion={actualizacion}
+        />
+        <FormularioSugerencia
+          tipo="nueva_ruta"
+          sectorExterno={sector}
+          onSectorChange={setSector}
+          ubicacion={ubicacion}
+          onCreada={() => setActualizacion((actual) => actual + 1)}
+        />
+      </div>
+      <Link to="/rutas" className="boton proponer-ruta__volver">
+        Volver al catálogo
+      </Link>
     </section>
   );
 }

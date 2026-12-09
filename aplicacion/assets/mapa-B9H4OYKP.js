@@ -1,1 +1,0 @@
-import{a as e,i as t,o as n,r,t as i}from"./MapaExplorador-B4Lu8KQ-.js";var a=n(e(),1),o=t(),s=r();(0,o.createRoot)(document.getElementById(`root`)).render((0,s.jsx)(a.StrictMode,{children:(0,s.jsx)(`main`,{className:`mapa-standalone`,children:(0,s.jsx)(i,{})})}));

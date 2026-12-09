@@ -28,7 +28,15 @@ const paginasAplicacion = [
 
 export default function Encabezado() {
   const [menuAbierto, setMenuAbierto] = useState(false);
-  const cerrarMenu = () => setMenuAbierto(false);
+  const [categoriaAbierta, setCategoriaAbierta] = useState(null);
+  const cerrarMenu = () => {
+    setMenuAbierto(false);
+    setCategoriaAbierta(null);
+  };
+  const alternarCategoria = (categoria) => (evento) => {
+    evento.preventDefault();
+    setCategoriaAbierta((actual) => actual === categoria ? null : categoria);
+  };
 
   return (
     <header className={`navegacion-principal${menuAbierto ? " menu-abierto" : ""}`}>
@@ -41,7 +49,10 @@ export default function Encabezado() {
         aria-expanded={menuAbierto}
         aria-controls="menu-principal"
         aria-label={menuAbierto ? "Cerrar menú principal" : "Abrir menú principal"}
-        onClick={() => setMenuAbierto((abierto) => !abierto)}
+        onClick={() => {
+          setMenuAbierto((abierto) => !abierto);
+          setCategoriaAbierta(null);
+        }}
       >
         <span aria-hidden="true">{menuAbierto ? "×" : "☰"}</span>
       </button>
@@ -58,8 +69,13 @@ export default function Encabezado() {
             </NavLink>
           </li>
           <li className="navegacion-aplicacion">
-            <details>
-              <summary>Sitio</summary>
+            <details open={categoriaAbierta === "sitio"}>
+              <summary
+                aria-expanded={categoriaAbierta === "sitio"}
+                onClick={alternarCategoria("sitio")}
+              >
+                Sitio
+              </summary>
               <ul>
                 {paginasSitio.map((pagina) => (
                   <li key={pagina.href}>
@@ -70,8 +86,13 @@ export default function Encabezado() {
             </details>
           </li>
           <li className="navegacion-aplicacion">
-            <details>
-              <summary>Aplicación</summary>
+            <details open={categoriaAbierta === "aplicacion"}>
+              <summary
+                aria-expanded={categoriaAbierta === "aplicacion"}
+                onClick={alternarCategoria("aplicacion")}
+              >
+                Aplicación
+              </summary>
               <ul>
                 {paginasAplicacion.map((pagina) => (
                   <li key={pagina.to}>

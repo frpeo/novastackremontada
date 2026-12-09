@@ -57,7 +57,9 @@ function App() {
       <Encabezado />
       {import.meta.env.PROD && !import.meta.env.VITE_API_URL && (
         <p className="aviso-publicacion" role="note">
-          Versión publicada: las reseñas y sugerencias se guardan solo en este navegador y no se comparten con otros visitantes.
+          <strong>Estás viendo la versión publicada.</strong>{" "}
+          El catálogo de rutas, las reseñas y las sugerencias funcionan en la versión local y se muestran en el Demo Day.
+          {" "}El clima de Open-Meteo sí se consulta en vivo.
         </p>
       )}
       <main className="contenido-aplicacion">

@@ -1,0 +1,279 @@
+.pagina-emprendimientos {
+  --emprendimientos-verde: #21533f;
+  --emprendimientos-verde-oscuro: #153d30;
+  --emprendimientos-verde-claro: #e4f1e6;
+  --emprendimientos-turquesa: #087f83;
+  --emprendimientos-cafe: #92591f;
+  --emprendimientos-texto: #24382f;
+  --emprendimientos-suave: #52665d;
+  --emprendimientos-borde: #e7e5dd;
+  color: var(--emprendimientos-texto);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.emprendimientos-hero {
+  position: relative;
+  display: flex;
+  min-height: 270px;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 45px 25px;
+  color: #fff;
+  background: var(--emprendimientos-verde-oscuro);
+}
+
+.emprendimientos-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 27, 22, .85), rgba(10, 27, 22, .38) 65%, rgba(10, 27, 22, .12));
+  content: "";
+}
+
+.emprendimientos-hero__imagen {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.emprendimientos-hero__contenido {
+  position: relative;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.emprendimientos-hero h1 {
+  max-width: 850px;
+  margin: 0 0 15px;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 1.1;
+}
+
+.emprendimientos-hero p {
+  max-width: 650px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.emprendimientos-catalogo {
+  width: min(1160px, calc(100% - 36px));
+  margin: 40px auto;
+}
+
+.emprendimientos-catalogo__cabecera h2,
+.emprendimientos-ubicacion h2 {
+  margin: 0 0 14px;
+  color: var(--emprendimientos-verde-oscuro);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 3vw, 34px);
+}
+
+.emprendimientos-catalogo__cabecera p {
+  margin: 0;
+  color: var(--emprendimientos-suave);
+  line-height: 1.6;
+}
+
+.pagina-emprendimientos .filtros-emprendimientos {
+  gap: 8px;
+  padding: 20px 0 0;
+}
+
+.pagina-emprendimientos .filtros-emprendimientos button {
+  min-height: 44px;
+  padding: 10px 16px;
+  color: var(--emprendimientos-verde-oscuro);
+  background: #fff;
+  border: 1px solid var(--emprendimientos-verde-oscuro);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+.pagina-emprendimientos .filtros-emprendimientos button:hover,
+.pagina-emprendimientos .filtros-emprendimientos button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--emprendimientos-verde-oscuro);
+}
+
+.pagina-emprendimientos .lista-emprendimientos {
+  padding: 22px 0 0;
+}
+
+.pagina-emprendimientos .grid-emprendimientos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 22px;
+}
+
+.pagina-emprendimientos .tarjeta-emprendimiento {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--emprendimientos-borde);
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(21, 61, 48, .12);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.pagina-emprendimientos .tarjeta-emprendimiento:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(21, 61, 48, .16);
+}
+
+.pagina-emprendimientos .tarjeta-emprendimiento img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.pagina-emprendimientos .tarjeta-emprendimiento h3 {
+  margin: 18px 20px 12px;
+  color: var(--emprendimientos-verde-oscuro);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+}
+
+.pagina-emprendimientos .tarjeta-emprendimiento p {
+  margin: 8px 20px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.pagina-emprendimientos .tarjeta-emprendimiento p:last-child {
+  margin-bottom: 20px;
+  color: var(--emprendimientos-suave);
+}
+
+.emprendimientos-ubicacion {
+  position: relative;
+  width: min(1160px, calc(100% - 36px));
+  isolation: isolate;
+  overflow: hidden;
+  margin: 40px auto;
+  padding: 30px 25px;
+  color: #fff;
+  background: var(--emprendimientos-verde-oscuro);
+  border: 1px solid var(--emprendimientos-borde);
+  border-radius: 16px;
+}
+
+.emprendimientos-ubicacion::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 27, 22, .85), rgba(10, 27, 22, .25));
+  content: "";
+}
+
+.emprendimientos-ubicacion__imagen {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.emprendimientos-ubicacion h2 {
+  position: relative;
+  color: #fff;
+}
+
+.emprendimientos-ubicacion p {
+  position: relative;
+  max-width: 650px;
+  margin: 10px 0;
+  color: #fff;
+  line-height: 1.7;
+}
+
+.emprendimientos-ubicacion a {
+  position: relative;
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 24px;
+  color: #fff;
+  background: var(--emprendimientos-cafe);
+  border-radius: 30px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .25s ease, transform .25s ease;
+}
+
+.emprendimientos-ubicacion a:hover {
+  background: var(--emprendimientos-verde);
+  transform: translateY(-2px);
+}
+
+.emprendimientos-estado {
+  margin: 24px 0 0;
+  color: var(--emprendimientos-texto);
+}
+
+.emprendimientos-estado.error {
+  color: #a3261b;
+  font-weight: 700;
+}
+
+.pagina-emprendimientos :focus-visible {
+  outline: 3px solid var(--emprendimientos-turquesa);
+  outline-offset: 4px;
+}
+
+@media (min-width: 700px) {
+  .emprendimientos-hero {
+    min-height: 320px;
+    padding: 50px 7%;
+  }
+
+  .emprendimientos-ubicacion {
+    padding: 45px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .emprendimientos-hero {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .emprendimientos-catalogo,
+  .emprendimientos-ubicacion {
+    width: calc(100% - 24px);
+  }
+
+  .emprendimientos-ubicacion {
+    padding: 30px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina-emprendimientos *,
+  .pagina-emprendimientos *::before,
+  .pagina-emprendimientos *::after {
+    scroll-behavior: auto;
+    transition: none;
+  }
+
+  .pagina-emprendimientos .tarjeta-emprendimiento:hover,
+  .emprendimientos-ubicacion a:hover {
+    transform: none;
+  }
+}

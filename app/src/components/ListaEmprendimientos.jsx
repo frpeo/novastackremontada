@@ -1,12 +1,15 @@
 import TarjetaEmprendimiento from "./TarjetaEmprendimiento.jsx";
 
-export default function ListaEmprendimientos({ emprendimientos }) {
+export default function ListaEmprendimientos({
+  emprendimientos,
+  titulo = "Emprendimientos locales",
+}) {
   return (
     <section
       className="lista-emprendimientos"
-      aria-labelledby="titulo-emprendimientos"
+      aria-label={titulo || "Lista de emprendimientos"}
     >
-      <h2 id="titulo-emprendimientos">Emprendimientos locales</h2>
+      {titulo && <h2>{titulo}</h2>}
       <div className="grid-emprendimientos">
         {emprendimientos.map((emprendimiento) => (
           <TarjetaEmprendimiento

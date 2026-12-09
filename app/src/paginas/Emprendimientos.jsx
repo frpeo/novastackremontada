@@ -65,7 +65,11 @@ export default function Emprendimientos() {
         />
         <h2 id="titulo-ubicacion-emprendimientos">Ubicación de los emprendimientos</h2>
         <p>Explora las diferentes zonas de La Araucanía donde se encuentran los emprendimientos locales.</p>
-        <Link className="emprendimientos-ubicacion__boton" to="/mapa">
+        <Link
+          className="emprendimientos-ubicacion__boton"
+          to="/"
+          state={{ scrollTo: "mapa" }}
+        >
           Abrir el mapa funcional de EcoRuta
         </Link>
       </section>

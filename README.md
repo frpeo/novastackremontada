@@ -134,6 +134,16 @@ Comprueba la API propia en:
 - http://localhost:3001/sugerencias
 - http://localhost:3002/salud
 
+### Secciones disponibles en React
+
+Las rutas internas se abren con `/#/` porque la aplicación utiliza `HashRouter`:
+
+- Inicio, mapa, rutas, detalle de ruta y propuesta de ruta.
+- Lugares de interés, con distancia desde la ubicación del visitante y clima actual.
+- Clima, con condiciones actuales y pronóstico de tres días para nueve ciudades.
+- Agenda de eventos, destinos y actividades, guías de viaje y servicios turísticos.
+- Gastronomía local y emprendimientos.
+
 ## Datos y persistencia
 
 En desarrollo o cuando se configura `VITE_API_URL`, React puede consumir una API
@@ -241,13 +251,15 @@ Ejemplo de creación de reseña:
 
 ### Open-Meteo
 
-Open-Meteo entrega el clima actual usado en la portada React y en las fichas de ruta.
-La aplicación también consulta el clima desde `pages/lugares.html`.
+Open-Meteo entrega el clima actual y el pronóstico de tres días en Inicio y en la
+sección Clima de React. También muestra condiciones actuales en las fichas de
+rutas y lugares, además de alimentar la página estática `pages/clima.html`.
 
 - URL base: `https://api.open-meteo.com/v1`
 - Endpoint: `/forecast`
 - Autenticación: no requiere
-- Datos usados: temperatura, viento, código meteorológico y zona horaria
+- Datos usados: temperatura, humedad, sensación térmica, viento, códigos
+  meteorológicos, máximas y mínimas diarias, con zona horaria de Chile
 
 Ejemplo de consulta:
 

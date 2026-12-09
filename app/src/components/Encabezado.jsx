@@ -15,7 +15,14 @@ const paginasSitio = [
 
 const paginasAplicacion = [
   { texto: "Rutas", to: "/rutas" },
+  { texto: "Lugares de interés", to: "/lugares" },
+  { texto: "Clima", to: "/clima" },
+  { texto: "Eventos", to: "/eventos" },
+  { texto: "Explorar", to: "/explorar" },
+  { texto: "Guías de viaje", to: "/guias" },
+  { texto: "Servicios", to: "/servicios" },
   { texto: "Emprendimientos", to: "/emprendimientos" },
+  { texto: "Gastronomía", to: "/gastronomia" },
   { texto: "Proponer ruta", to: "/proponer-ruta" },
 ];
 

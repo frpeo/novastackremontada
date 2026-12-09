@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import BannerPrincipal from "../components/BannerPrincipal.jsx";
-import ClimaPortada from "../components/ClimaPortada.jsx";
+import ClimaCiudades from "../components/ClimaCiudades.jsx";
 import ListaRutas from "../components/ListaRutas.jsx";
 import MapaExplorador from "../components/MapaExplorador.jsx";
 import Sugerencias from "../components/Sugerencias.jsx";
@@ -36,27 +36,27 @@ export default function Inicio() {
         <ul>
           <li>
             <h3>Festival de Gastronomía Mapuche MOGEKONMEN</h3>
-            <a href="../pages/eventos.html#evento-mogekonmen">
+            <Link to="/eventos#evento-mogekonmen">
               Más información: 30 de octubre al 1 de noviembre de 2026 — Curarrehue, La Araucanía
-            </a>
+            </Link>
           </li>
           <li>
             <h3>EXPOSOFO 2026</h3>
-            <a href="../pages/eventos.html#evento-exposofo">
+            <Link to="/eventos#evento-exposofo">
               Más información: 19 al 22 de noviembre de 2026 — Parque SOFO, Temuco
-            </a>
+            </Link>
           </li>
           <li>
             <h3>Trekking Guiado</h3>
-            <a href="../pages/eventos.html#evento-trekking">
+            <Link to="/eventos#evento-trekking">
               Fecha por confirmar — Senderos de La Araucanía. Información oficial pendiente.
-            </a>
+            </Link>
           </li>
         </ul>
-        <a className="tarjeta-inicio__accion" href="../pages/eventos.html">Ver todos los eventos</a>
+        <Link className="tarjeta-inicio__accion" to="/eventos">Ver todos los eventos</Link>
       </section>
 
-      <ClimaPortada />
+      <ClimaCiudades />
 
       <div className="inicio-mapa" id="mapa">
         <MapaExplorador />
@@ -67,8 +67,8 @@ export default function Inicio() {
           <h2>Explorar La Araucanía</h2>
           <nav aria-label="Explorar La Araucanía">
             <ul>
-              <li><a href="../pages/explorar.html#destinos"><strong>Destinos populares</strong><small>Lugares para visitar</small></a></li>
-              <li><a href="../pages/explorar.html#actividades"><strong>Rutas y senderos</strong><small>Recorridos y naturaleza</small></a></li>
+              <li><Link to="/explorar#destinos"><strong>Destinos populares</strong><small>Lugares para visitar</small></Link></li>
+              <li><Link to="/explorar#actividades"><strong>Rutas y senderos</strong><small>Recorridos y naturaleza</small></Link></li>
               <li><Link to="/emprendimientos"><strong>Emprendimientos locales</strong><small>Productos y negocios de la región</small></Link></li>
             </ul>
           </nav>
@@ -77,9 +77,9 @@ export default function Inicio() {
           <h2>Servicios para tu viaje</h2>
           <nav aria-label="Servicios turísticos">
             <ul className="servicios-inicio">
-              <li><a href="../pages/servicios.html#alojamiento"><strong>Alojamiento</strong></a></li>
-              <li><a href="../pages/servicios.html#transporte"><strong>Transporte</strong></a></li>
-              <li><a href="../pages/gastronomia.html"><strong>Dónde comer</strong></a></li>
+              <li><Link to="/servicios#alojamiento"><strong>Alojamiento</strong></Link></li>
+              <li><Link to="/servicios#transporte"><strong>Transporte</strong></Link></li>
+              <li><Link to="/gastronomia"><strong>Dónde comer</strong></Link></li>
             </ul>
           </nav>
         </section>

@@ -106,13 +106,7 @@ input {
 }
 
 .navegacion-principal nav a.activo,
-.navegacion-principal nav a:hover,
-.navegacion-aplicacion summary:hover {
-  color: var(--turquesa);
-  background: var(--verde-claro);
-}
-
-.navegacion-aplicacion details[open] > summary {
+.navegacion-principal nav a:hover {
   color: var(--turquesa);
   background: var(--verde-claro);
 }
@@ -144,57 +138,6 @@ input {
 
 .navegacion-principal .menu-boton {
   display: none;
-}
-
-.navegacion-aplicacion {
-  position: relative;
-}
-
-.navegacion-aplicacion summary {
-  display: block;
-  padding: 10px 12px;
-  color: var(--verde-oscuro);
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-  transition: color .25s ease, background-color .25s ease;
-}
-
-.navegacion-aplicacion summary::-webkit-details-marker {
-  display: none;
-}
-
-.navegacion-aplicacion summary::after {
-  content: "⌄";
-  margin-left: 6px;
-}
-
-.navegacion-aplicacion details[open] > ul {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: 30;
-  display: grid;
-  min-width: 190px;
-  padding: 8px;
-  justify-items: stretch;
-  background: var(--crema);
-  border: 1px solid var(--borde);
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(21, 61, 48, .16);
-}
-
-.navegacion-aplicacion details[open] > ul a {
-  width: 100%;
-  padding: 10px 12px;
-  text-align: left;
-  border-radius: 7px;
-}
-
-.navegacion-aplicacion details[open] > ul a::after {
-  content: none;
 }
 
 .banner-principal {
@@ -1295,18 +1238,8 @@ input {
     gap: 2px;
   }
 
-  .navegacion-principal nav a,
-  .navegacion-aplicacion summary {
+  .navegacion-principal nav a {
     padding: 12px;
-  }
-
-  .navegacion-aplicacion details[open] > ul {
-    position: static;
-    display: grid;
-    min-width: 0;
-    margin: 0 0 4px 12px;
-    background: #f3f6f1;
-    box-shadow: none;
   }
 
   .portada-inicio {
@@ -1357,8 +1290,7 @@ input {
     gap: 2px;
   }
 
-  .navegacion-principal nav a,
-  .navegacion-aplicacion summary {
+  .navegacion-principal nav a {
     padding: 8px clamp(4px, .45vw, 8px);
     font-size: clamp(11px, .95vw, 13px);
     white-space: nowrap;
@@ -1452,8 +1384,7 @@ input {
 @media (prefers-reduced-motion: reduce) {
   .navegacion-principal nav a::after,
   .navegacion-principal .logo,
-  .navegacion-principal nav a,
-  .navegacion-aplicacion summary {
+  .navegacion-principal nav a {
     transition: none;
   }
 

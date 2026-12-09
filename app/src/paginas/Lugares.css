@@ -152,6 +152,7 @@
 /*ClIMA EN LA RUTA*/
 .vista-lugares .clima-ruta {
     min-width: 0;
+    height: auto;
     margin-top: 18px;
     padding: 16px;
     background-color: var(--verde-claro);

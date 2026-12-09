@@ -833,13 +833,18 @@ input {
 }
 
 .clima-ruta {
-  max-width: none;
-  height: 100%;
-  margin: 0;
+  max-width: 640px;
+  margin: 24px 0;
   padding: 18px;
   border: 1px solid #d2e3d5;
   border-radius: 12px;
   background: var(--verde-claro);
+}
+
+.detalle-ruta__complementos .clima-ruta {
+  max-width: none;
+  height: 100%;
+  margin: 0;
 }
 
 .clima-ruta h3 {
@@ -1091,13 +1096,18 @@ input {
 }
 
 .biodiversidad-ruta {
-  max-width: none;
-  height: 100%;
-  margin: 0;
+  max-width: 640px;
+  margin: 24px 0;
   padding: 18px;
   border: 1px solid #d2e3d5;
   border-radius: 12px;
   background: var(--blanco);
+}
+
+.detalle-ruta__complementos .biodiversidad-ruta {
+  max-width: none;
+  height: 100%;
+  margin: 0;
 }
 
 .biodiversidad-ruta h3 {

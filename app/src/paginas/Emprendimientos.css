@@ -229,7 +229,7 @@
   line-height: 1.7;
 }
 
-.emprendimientos-ubicacion__boton {
+.pagina-emprendimientos .emprendimientos-ubicacion__boton {
   position: relative;
   display: inline-block;
   min-height: 44px;

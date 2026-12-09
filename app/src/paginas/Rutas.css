@@ -1,0 +1,96 @@
+.pagina-rutas {
+  width: min(92%, 1200px);
+  margin: 25px auto 32px;
+  padding: 44px 32px 32px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-top: 5px solid var(--turquesa);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(21, 61, 48, .1);
+}
+
+.encabezado-rutas h1 {
+  margin: 4px 0 12px;
+  color: var(--verde-oscuro);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 4vw, 48px);
+  line-height: 1.15;
+}
+
+.encabezado-rutas p {
+  margin: 0;
+  color: var(--texto);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.encabezado-rutas .nota-rutas {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.pagina-rutas .filtros-rutas {
+  gap: 8px;
+  padding: 24px 0 0;
+}
+
+.pagina-rutas .filtros-rutas button {
+  min-height: 45px;
+  padding: 10px 16px;
+  color: var(--verde-oscuro);
+  background: var(--blanco);
+  border: 1px solid var(--verde-oscuro);
+  border-radius: 9px;
+  font-weight: 400;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+.pagina-rutas .filtros-rutas button:hover,
+.pagina-rutas .filtros-rutas button[aria-pressed="true"] {
+  color: var(--blanco);
+  background: var(--verde-oscuro);
+}
+
+.pagina-rutas .lista-rutas {
+  padding: 38px 0 0;
+}
+
+.pagina-rutas .lista-rutas h2 {
+  margin: 0 0 22px;
+}
+
+.estado-rutas {
+  min-height: 120px;
+  margin: 28px 0 0;
+  color: var(--texto);
+}
+
+.estado-rutas.error {
+  color: #a3261b;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .pagina-rutas {
+    width: calc(100% - 28px);
+    margin: 18px auto 24px;
+    padding: 30px 18px 24px;
+  }
+
+  .encabezado-rutas h1 {
+    font-size: clamp(34px, 9vw, 42px);
+  }
+
+  .pagina-rutas .filtros-rutas {
+    gap: 8px;
+    padding-top: 20px;
+  }
+
+  .pagina-rutas .filtros-rutas button {
+    padding: 9px 13px;
+  }
+
+  .pagina-rutas .lista-rutas {
+    padding-top: 30px;
+  }
+}

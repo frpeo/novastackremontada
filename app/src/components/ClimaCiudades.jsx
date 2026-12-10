@@ -2,6 +2,18 @@ import { useEffect, useId, useState } from "react";
 import { ciudades, urlClima, validarClima, describirCielo } from "../datos/clima.js";
 import "./ClimaCiudades.css";
 
+function iconoCielo(codigo) {
+  if (codigo === 0) return "☀️";
+  if (codigo >= 1 && codigo <= 3) return "⛅";
+  if (codigo === 45 || codigo === 48) return "🌫️";
+  if (codigo >= 51 && codigo <= 67) return "🌧️";
+  if (codigo >= 71 && codigo <= 77) return "🌨️";
+  if (codigo >= 80 && codigo <= 82) return "🌦️";
+  if (codigo === 85 || codigo === 86) return "🌨️";
+  if (codigo >= 95 && codigo <= 99) return "⛈️";
+  return "🌡️";
+}
+
 export default function ClimaCiudades() {
   const id = useId();
   const [codigo, setCodigo] = useState("temuco");
@@ -30,34 +42,93 @@ export default function ClimaCiudades() {
 
   const resultado = respuesta?.clave === clave ? respuesta : null;
   const datos = resultado?.datos;
+  const estadoActual = datos
+    ? describirCielo(datos.actual.weather_code)
+    : resultado?.error
+      ? "Clima no disponible"
+      : "Cargando";
+
   return (
-    <section className="clima-ciudades" aria-labelledby={`${id}-titulo`}>
-      <h2 id={`${id}-titulo`}>Clima detallado</h2>
-      <label htmlFor={`${id}-ciudad`}>Ciudad</label>
-      <select id={`${id}-ciudad`} value={codigo} onChange={(event) => setCodigo(event.target.value)}>
-        {ciudades.map((item) => <option key={item.codigo} value={item.codigo}>{item.nombre}</option>)}
-      </select>
-      <p className="clima-ciudades__lugar">{ciudad.nombre}, La Araucanía</p>
-      {!resultado && <p role="status">Cargando clima y pronóstico de {ciudad.nombre}…</p>}
-      {resultado?.error && <div><p role="alert">{resultado.error}</p>
-        <button type="button" onClick={() => setIntento((valor) => valor + 1)}>Reintentar clima</button></div>}
-      {datos && <>
-        <p className="clima-ciudades__temperatura">{datos.actual.temperature_2m} °C</p>
-        <p>{describirCielo(datos.actual.weather_code)}</p>
-        <dl className="clima-ciudades__detalles">
-          <div><dt>Humedad</dt><dd>{datos.actual.relative_humidity_2m} %</dd></div>
-          <div><dt>Viento</dt><dd>{datos.actual.wind_speed_10m} km/h</dd></div>
-          <div><dt>Sensación térmica</dt><dd>{datos.actual.apparent_temperature} °C</dd></div>
-        </dl>
-        <h3>Pronóstico</h3>
-        <ul className="clima-ciudades__pronostico">{datos.pronostico.map((dia, i) => <li key={dia.fecha}>
-          <h4>{["Hoy", "Mañana", "Pasado mañana"][i]}</h4>
-          <time dateTime={dia.fecha}>{dia.fecha.split("-").reverse().join("/")}</time>
-          <p>{describirCielo(dia.codigo)}</p>
-          <p>Máx. {dia.maxima} °C</p><p>Mín. {dia.minima} °C</p>
-        </li>)}</ul>
-      </>}
-      <p className="clima-ciudades__fuente">Datos de <a href="https://open-meteo.com/">Open-Meteo</a>. Pronóstico orientativo para cada ciudad, con fechas de Chile.</p>
-    </section>
+    <div className="clima-ciudades">
+      <section className="clima-ciudades__selector" aria-labelledby={`${id}-selector`}>
+        <h2 id={`${id}-selector`}>Seleccionar ciudad</h2>
+        <label htmlFor={`${id}-ciudad`}>Ciudad</label>
+        <select id={`${id}-ciudad`} value={codigo} onChange={(event) => setCodigo(event.target.value)}>
+          {ciudades.map((item) => <option key={item.codigo} value={item.codigo}>{item.nombre}</option>)}
+        </select>
+        {!resultado && <p className="clima-ciudades__nota" role="status">Cargando clima…</p>}
+        {resultado?.error && <p className="clima-ciudades__nota" role="alert">{resultado.error}</p>}
+        {datos && <p className="clima-ciudades__nota" role="status">Clima actualizado para {ciudad.nombre}.</p>}
+        <p className="clima-ciudades__fuente">
+          Datos de <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>.
+        </p>
+      </section>
+
+      <section className="clima-ciudades__actual" aria-labelledby={`${id}-actual`}>
+        <h2 id={`${id}-actual`}>Clima actual</h2>
+        <div className="clima-ciudades__principal">
+          <span
+            className="clima-ciudades__icono-actual"
+            role="img"
+            aria-label={datos ? describirCielo(datos.actual.weather_code) : estadoActual}
+          >
+            {datos ? iconoCielo(datos.actual.weather_code) : resultado?.error ? "🌡️" : "⏳"}
+          </span>
+          <p className="clima-ciudades__temperatura">
+            {datos ? Math.round(datos.actual.temperature_2m) : "--"}
+            <span>°C</span>
+          </p>
+          <div>
+            <p className="clima-ciudades__estado">{estadoActual}</p>
+            <p className="clima-ciudades__lugar">{ciudad.nombre}, hoy</p>
+          </div>
+        </div>
+        {datos && (
+          <dl className="clima-ciudades__detalles">
+            <div>
+              <dt>Humedad</dt>
+              <dd>{Math.round(datos.actual.relative_humidity_2m)} %</dd>
+            </div>
+            <div>
+              <dt>Viento</dt>
+              <dd>{Math.round(datos.actual.wind_speed_10m)} km/h</dd>
+            </div>
+            <div>
+              <dt>Sensación térmica</dt>
+              <dd>{Math.round(datos.actual.apparent_temperature)} °C</dd>
+            </div>
+          </dl>
+        )}
+        {resultado?.error && (
+          <button type="button" onClick={() => setIntento((valor) => valor + 1)}>
+            Reintentar clima
+          </button>
+        )}
+      </section>
+
+      <section className="clima-ciudades__pronostico-panel" aria-labelledby={`${id}-pronostico`}>
+        <h2 id={`${id}-pronostico`}>Pronóstico</h2>
+        {datos ? (
+          <ul className="clima-ciudades__pronostico">
+            {datos.pronostico.map((dia, i) => (
+              <li className="clima-ciudades__dia" key={dia.fecha}>
+                <h3>{["Hoy", "Mañana", "Pasado mañana"][i]}</h3>
+                <span className="clima-ciudades__icono-dia" aria-hidden="true">
+                  {iconoCielo(dia.codigo)}
+                </span>
+                <p className="clima-ciudades__estado-dia">{describirCielo(dia.codigo)}</p>
+                <p className="clima-ciudades__temperaturas-dia">
+                  <strong>{Math.round(dia.maxima)}°</strong> / {Math.round(dia.minima)}°
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="clima-ciudades__pronostico-vacio">
+            {resultado?.error ? "Pronóstico no disponible." : `Cargando pronóstico de ${ciudad.nombre}…`}
+          </p>
+        )}
+      </section>
+    </div>
   );
 }

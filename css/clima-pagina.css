@@ -1,19 +1,64 @@
-.pagina-clima { padding: 0 0 40px; font: 16px/1.5 Arial, Helvetica, sans-serif; color: #24382f; background: #fff9ef; text-align: left; }
-.clima-presentacion { padding: 56px 16px 64px; color: #fff; background: #153d30; text-align: left; }
-.clima-presentacion h1 { max-width: 18ch; margin: 0; font: bold clamp(32px, 5vw, 54px)/1.15 "Libre Baskerville", Georgia, "Times New Roman", serif; color: #fff; }
-.linea-dorada { display: block; width: 72px; height: 4px; margin: 18px 0; background: #f2be62; border-radius: 2px; }
-.clima-presentacion p { max-width: 50ch; margin: 0; color: #dbe8e1; font-size: 1.1rem; }
-.clima-contenido { width: min(100% - 28px, 1200px); margin: -28px auto 40px; padding: 0 16px; }
-.clima-marco { display: block; width: 100%; height: 850px; border: 0; }
-.clima-embebido { overflow: hidden; border: 1px solid #d1ddd5; border-top: 4px solid #ffbd59; border-radius: 18px; background: #fff; }
-main > article.clima-portada { padding: 0; overflow: hidden; }
+.pagina-clima {
+    padding-bottom: 40px;
+    color: #24382f;
+    background: #fff9ef;
+    font: 14px/1.5 Arial, Helvetica, sans-serif;
+    text-align: left;
+}
+
+.clima-presentacion {
+    padding: 56px 16px 64px;
+    color: #fff;
+    background: #153d30;
+    text-align: left;
+}
+
+.clima-presentacion h1 {
+    max-width: 18ch;
+    margin: 0;
+    color: #fff;
+    font: bold clamp(2rem, 5vw, 3.4rem)/1.15 "Libre Baskerville", Georgia, "Times New Roman", serif;
+}
+
+.pagina-clima .linea-dorada {
+    display: block;
+    width: 72px;
+    height: 4px;
+    margin: 18px 0;
+    background: #f2be62;
+    border-radius: 2px;
+}
+
+.clima-presentacion p {
+    max-width: 50ch;
+    margin: 0;
+    color: #dbe8e1;
+    font-size: 1.1rem;
+}
+
+.clima-contenido {
+    width: 100%;
+    max-width: 1350px;
+    margin: -28px auto 40px;
+    padding: 0 16px;
+}
 
 @media (min-width: 768px) {
-    .clima-presentacion { padding: 80px 28px 72px; }
-    .clima-contenido { padding: 0 24px; }
+    .clima-presentacion {
+        padding: 80px 28px 72px;
+    }
+
+    .clima-contenido {
+        padding: 0 24px;
+    }
 }
 
 @media (min-width: 1024px) {
-    .clima-presentacion { padding: 90px 48px 80px; }
-    .clima-contenido { width: min(100% - 48px, 1350px); padding: 0 48px; }
+    .clima-presentacion {
+        padding: 90px 48px 80px;
+    }
+
+    .clima-contenido {
+        padding: 0 48px;
+    }
 }
